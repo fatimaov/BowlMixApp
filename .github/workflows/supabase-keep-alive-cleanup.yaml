@@ -1,0 +1,20 @@
+# Name shown in the GitHub Actions tab
+name: Supabase Keep Alive Cleanup
+
+# Defines when the workflow runs
+on:
+  # Remove accumulated keep-alive logs on the first day of each month
+  schedule:
+    - cron: "0 9 1 * *"
+
+  # Allows you to run the workflow manually from GitHub Actions
+  workflow_dispatch:
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Delete every row from the keep_alive_logs table
+      - name: Clean keep-alive logs
+        run: psql "${{ secrets.SUPABASE_DATABASE_URL }}" -v ON_ERROR_STOP=1 -c "DELETE FROM public.keep_alive_logs;"

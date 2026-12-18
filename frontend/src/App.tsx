@@ -46,7 +46,7 @@ function App() {
                 to="/app/profile"
                 className={({ isActive }) => appNavLinkClassName(isActive)}
               >
-                Profile
+                My Profile
               </NavLink>
             </nav>
           </div>

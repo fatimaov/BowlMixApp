@@ -15,7 +15,7 @@ export type AppHeaderProps = {
  * - In the public variant, render a back button/action area.
  * - In the private variant, render a burger/menu button placeholder.
  * - Add placeholder links for Dashboard, My Ingredients, Saved Bowls,
- *   Profile, and Logout before wiring navigation behavior.
+ *   My Profile, and Logout before wiring navigation behavior.
  * - Forward button props and apply scoped layout styles.
  */
 function AppHeader(_props: AppHeaderProps) {

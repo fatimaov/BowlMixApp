@@ -5,7 +5,7 @@ import LandingPage from '../pages/Landing'
 import LoginPage from '../pages/Login'
 import MyIngredientsPage from '../pages/MyIngredients'
 import NotFoundPage from '../pages/NotFound'
-import ProfilePage from '../pages/Profile'
+import MyProfilePage from '../pages/MyProfile'
 import PublicDemoPage from '../pages/PublicDemo'
 import SavedBowlsPage from '../pages/SavedBowls'
 import SignupPage from '../pages/Signup'
@@ -50,7 +50,7 @@ export const router = createBrowserRouter([
           },
           {
             path: 'profile',
-            element: <ProfilePage />,
+            element: <MyProfilePage />,
           },
         ],
       },

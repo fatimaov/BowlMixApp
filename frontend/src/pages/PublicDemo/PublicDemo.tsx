@@ -3,6 +3,7 @@ import { useState } from 'react'
 import AppHeader from '../../components/layout/AppHeader'
 import Button from '../../components/Button'
 import ContentCard from '../../components/ContentCard'
+import PageTitle from '../../components/PageTitle'
 import bowlPhoto from '../../assets/luisa-brimble-2RrBE90w0T8-unsplash.webp'
 import { generateDemoBowls } from '../../services/demoService'
 import type { Bowl } from '../../types/bowl'
@@ -32,7 +33,7 @@ function PublicDemoPage() {
       <AppHeader variant="public" />
       <main>
         <div className={styles.content}>
-          <h1 className={styles.title}>Public Demo</h1>
+          <PageTitle title="Public Demo" />
           <ContentCard className={styles.intro} role="region" aria-labelledby="demo-intro-title">
             <h2 id="demo-intro-title">Generate your next bowl</h2>
             <p>Stop wondering what to eat.</p>

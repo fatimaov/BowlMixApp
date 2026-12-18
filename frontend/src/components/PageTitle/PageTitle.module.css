@@ -1,1 +1,8 @@
-/* Component-specific styles will be added later. */
+.title {
+  margin: 0;
+  padding-block: var(--space-2xl) var(--space-xl);
+  font-size: var(--text-page-title);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.2;
+  text-align: center;
+}

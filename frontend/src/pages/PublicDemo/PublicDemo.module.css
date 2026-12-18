@@ -9,14 +9,8 @@
   width: 100%;
   max-width: var(--layout-max-width-md);
   margin: 0 auto;
-  padding: var(--space-xl) var(--space-page-x-mobile) var(--space-3xl);
+  padding: 0 var(--space-page-x-mobile) var(--space-3xl);
   text-align: center;
-}
-
-.title {
-  margin: var(--space-sm) 0 var(--space-xl);
-  font-size: 1.75rem;
-  font-weight: var(--font-weight-regular);
 }
 
 .content .intro {

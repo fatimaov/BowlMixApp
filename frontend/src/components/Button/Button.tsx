@@ -8,7 +8,7 @@ import styles from './Button.module.css'
 
 export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'ai'
 export type ButtonSize = 'L' | 'M' | 'S'
-export type ButtonWeight = 'regular' | 'medium' | 'bold'
+export type ButtonWeight = 'regular' | 'bold'
 
 type ButtonBaseProps = {
   children: ReactNode
@@ -35,7 +35,7 @@ export type ButtonProps = ButtonBaseProps & (ButtonModeProps | LinkModeProps)
  * Future implementation notes:
  * - Support the primary, secondary, tertiary, and AI visual variants.
  * - Support L, M, and S button sizes.
- * - Support regular, medium, and bold font weights.
+ * - Support regular and bold font weights.
  * - Render the optional icon alongside the button label.
  * - Render as either a native button or a React Router Link via the `as` prop.
  * - Support `to` for React Router links and `type` (`button` or `submit`) for native buttons.

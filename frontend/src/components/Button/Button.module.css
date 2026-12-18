@@ -106,10 +106,6 @@
   font-weight: var(--font-weight-button-regular);
 }
 
-.medium {
-  font-weight: var(--font-weight-medium);
-}
-
 .bold {
   font-weight: var(--font-weight-button-bold);
 }

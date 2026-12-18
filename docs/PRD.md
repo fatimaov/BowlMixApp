@@ -72,6 +72,7 @@ Common motivations:
 - public demo access before authentication
 
 AI-generated names are intended to feel playful, lightweight, and personality-driven rather than descriptive or recipe-like.
+For technical naming and fallback behavior, see [Playful Bowl Name Generation](architecture.md#playful-bowl-name-generation).
 
 ### Out of Scope
 
@@ -152,9 +153,13 @@ Locked ingredients in Generate Mode must also respect these category limits and 
 
 These rules exist to preserve clear bowl structure and visual consistency, not to enforce nutrition targets.
 
+For backend enforcement, see [Composition Validation Rules](architecture.md#composition-validation-rules).
+
 ### Generation Modes
 
 #### Build Mode
+
+For its technical flow, see [Build Mode Architecture](architecture.md#build-mode).
 
 Build Mode is user-led.
 
@@ -184,6 +189,8 @@ Edit bowl returns to the Build Mode form with the current selections preserved.
 Start new bowl clears all current selections and returns to the initial empty Build Mode state.
 
 #### Generate Mode
+
+For its technical flow, see [Generate Mode Architecture](architecture.md#generate-mode).
 
 Generate Mode is app-led.
 
@@ -230,6 +237,8 @@ Unavailable ingredients may still appear in ingredient selectors and suggestions
 
 If a required category has no valid ingredients, the app should surface a clear empty or error state instead of silently using invalid ones.
 
+Backend ingredient-pool filtering is described in [Ingredient Pool Rules](architecture.md#ingredient-pool-rules).
+
 ### Saved Bowls
 
 Saved bowls are static MVP snapshots.
@@ -246,6 +255,8 @@ Users cannot:
 - remix saved bowls directly from saved history
 
 Saved bowls preserve the bowl as it existed when saved, even if ingredient availability changes later.
+
+For the snapshot data model, see [Result Persistence](architecture.md#result-persistence).
 
 ### Public Demo
 
@@ -268,6 +279,8 @@ Public Demo behavior:
 - does not support editing generated bowl names
 - does not support AI-assisted pairing suggestions
 
+The demo endpoint is listed in [API Architecture](architecture.md#api-architecture).
+
 ## 7. UX Principles
 
 ### Fast and Clear
@@ -286,6 +299,7 @@ Users should be able to get value without long setup flows. Personalization shou
 Ingredient availability updates and lightweight AI pairing suggestions should remain accessible directly within generation flows when possible.
 
 Authenticated users should experience low-friction session persistence between visits when possible.
+For JWT session handling, see [Architecture: Authentication](architecture.md#authentication).
 
 ### Playful but Controlled
 
@@ -323,13 +337,13 @@ Use this document as the source of truth for:
 - MVP scope
 - UX principles
 
-See `architecture.md` for:
+See [architecture.md](architecture.md) for:
 - technical implementation
 - database design
 - API structure
 - generation system internals
 
-See `ui-system.md` for:
+See [ui-system.md](ui-system.md) for:
 - visual system rules
 - component hierarchy
 - composition fingerprint behavior

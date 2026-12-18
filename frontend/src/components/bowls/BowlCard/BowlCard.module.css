@@ -1,1 +1,95 @@
-/* Component-specific styles will be added later. */
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: var(--bowl-card-height);
+  min-width: 0;
+  padding: var(--space-bowl-card-y) var(--space-bowl-card-x);
+  border-radius: var(--radius-bowl-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.name {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-card-title);
+  font-weight: var(--font-weight-bold);
+}
+
+.nameInput {
+  width: 100%;
+  padding: var(--space-xs);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-card-title);
+  font-weight: var(--font-weight-bold);
+}
+
+.fingerprint {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  padding: var(--space-md) 0;
+}
+
+.fingerprint > div {
+  max-width: 12.5rem;
+}
+
+.ingredients {
+  display: grid;
+  gap: var(--space-sm);
+  align-content: start;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.ingredients:focus-visible,
+.nameInput:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.group {
+  display: grid;
+  grid-template-columns: minmax(5.5rem, 0.8fr) minmax(0, 2fr);
+  align-items: start;
+  gap: var(--space-xs);
+}
+
+.category {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-height: 2rem;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.dot {
+  flex-shrink: 0;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--category-color);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+}
+
+.actions {
+  flex-shrink: 0;
+  margin-top: var(--space-md);
+}
+
+.error {
+  margin-top: var(--space-xs);
+}

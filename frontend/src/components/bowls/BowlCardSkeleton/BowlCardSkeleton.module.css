@@ -1,16 +1,17 @@
 .card {
   width: 100%;
-  padding: var(--space-xl);
+  height: var(--bowl-card-height);
+  padding: var(--space-bowl-card-y) var(--space-bowl-card-x);
   border-radius: var(--radius-bowl-card);
   background: var(--color-surface);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-card);
 }
 
 .placeholders {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-xl);
+  height: 100%;
   color: var(--color-neutral-strong);
 }
 
@@ -18,21 +19,37 @@
 .line {
   display: block;
   width: 100%;
-  height: 1.125rem;
   border-radius: var(--radius-sm);
+}
+
+.title {
+  flex-shrink: 0;
+  height: calc(var(--text-card-title) * 1.3);
 }
 
 .fingerprint {
   display: block;
-  width: 6.875rem;
-  height: 6.875rem;
+  flex-shrink: 0;
+  width: min(100%, 10rem);
+  aspect-ratio: 1;
+  margin: var(--space-md) 0;
   border-radius: 50%;
 }
 
 .ingredients {
   display: grid;
-  gap: var(--space-xl);
+  grid-auto-rows: 2rem;
+  align-items: center;
+  align-content: center;
+  gap: var(--space-sm);
   width: 100%;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.line {
+  height: 1.125rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

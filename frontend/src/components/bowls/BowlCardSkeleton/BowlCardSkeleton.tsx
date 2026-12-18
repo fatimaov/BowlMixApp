@@ -13,7 +13,7 @@ function BowlCardSkeleton({ className, ...skeletonProps }: BowlCardSkeletonProps
         <span className={`placeholder ${styles.title}`} />
         <span className={`placeholder ${styles.fingerprint}`} />
         <div className={styles.ingredients}>
-          {Array.from({ length: 7 }, (_, index) => (
+          {Array.from({ length: 6 }, (_, index) => (
             <span key={index} className={`placeholder ${styles.line}`} />
           ))}
         </div>

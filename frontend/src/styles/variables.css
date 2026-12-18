@@ -134,6 +134,7 @@
   --space-demo-card-padding: 2.1875rem;        /* 35px */
   --space-bowl-card-x: 1.125rem;               /* 18px */
   --space-bowl-card-y: var(--space-2xl);       /* 32px */
+  --bowl-card-height: 35rem;
   --space-form-card-x: var(--space-md);        /* 16px */
   --space-form-card-y: var(--space-xl);        /* 24px */
   --space-ingredient-card-x: var(--space-xs);  /* 8px */

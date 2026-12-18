@@ -123,6 +123,8 @@ Components should not duplicate:
 - response normalization
 - business rules
 
+See the [frontend README service map](../frontend/README.md#service-map) for the frontend service list and descriptions.
+
 ### Routing
 
 Public routes:
@@ -177,6 +179,8 @@ MVP JWT sessions use a 30-day expiration window to support low-friction repeat u
 - `/api/bowls`
 - `/api/saved-bowls`
 - `/api/ai`
+
+See the [backend README service map](../backend/README.md#service-map) for the backend service list and descriptions.
 
 ### Request Rate Limiting
 

@@ -36,7 +36,7 @@ The frontend never talks directly to the database or external AI providers.
 
 - React
 - Vite
-- JavaScript
+- TypeScript
 - React Router
 - Context API + reducer for shared state
 - native Fetch through centralized service modules
@@ -56,10 +56,7 @@ The frontend never talks directly to the database or external AI providers.
 - python-dotenv
 - psycopg2
 
-Backend environment variables:
-- `FLASK_SECRET_KEY`
-- `JWT_SECRET_KEY`
-- `DATABASE_URL`
+Backend environment variables: see the [backend README](../backend/README.md#environment-variables) for the detailed list.
 
 Secret key mapping rule:
 - `FLASK_SECRET_KEY` is the BowlMix environment variable

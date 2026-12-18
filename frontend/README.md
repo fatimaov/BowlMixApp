@@ -18,6 +18,16 @@ The frontend foundation and typed API service layer are in place. Authentication
 - Shared component scaffolding for navigation, buttons, modals, loading/error states, ingredients, bowls, and generator workflows.
 - Vercel SPA rewrites for client-side routing.
 
+## Implemented UI
+
+- `App`: centered, mobile-first layout for all routes.
+- `Landing`: links to the demo, signup, and login.
+- `PublicDemo`: generates bowls and displays read-only results, loading, and errors.
+- `AppHeader`: public Go Back button and private burger menu with navigation and logout.
+- `Button`: styled actions and links.
+- `Logo`: responsive vertical and horizontal logos.
+- `ContentCard`: reusable content surface.
+
 ## Requirements
 
 - Node.js 22.20.0 (the expected version is documented in `.nvmrc`)

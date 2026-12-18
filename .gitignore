@@ -1,5 +1,6 @@
 .env
-docs/
+docs/*
+!docs/PRD.md
 !backend/docs
 node_modules/
 dist/

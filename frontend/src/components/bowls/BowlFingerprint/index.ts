@@ -1,2 +1,2 @@
 export { default } from './BowlFingerprint'
-export type { BowlFingerprintProps } from './BowlFingerprint'
+export type { BowlFingerprintProps, FingerprintIngredient } from './BowlFingerprint'

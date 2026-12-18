@@ -26,7 +26,7 @@ High-level responsibilities:
 - backend owns authentication, persistence, generation logic, AI orchestration, and validation
 - database stores users, ingredients, availability state, and saved bowl snapshots
 
-Default ingredients are shared records in `ingredients`. Per-user availability is modeled separately in `user_ingredients`, which stores overrides instead of copying every default ingredient for every user.
+Default ingredients are shared records in `ingredients` and are defined in the [seed data](../backend/app/seed_data/ingredients.py). Per-user availability is modeled separately in `user_ingredients`, which stores overrides instead of copying every default ingredient for every user.
 
 The frontend never talks directly to the database or external AI providers.
 
@@ -256,7 +256,7 @@ Category rules:
 Visual fields such as `visual_pattern` is stable design key, not CSS implementation details.
 
 `visual_pattern` rules:
-- `visual_pattern` must be one of the approved reusable pattern keys
+- `visual_pattern` must be one of the approved reusable pattern keys in [`APPROVED_VISUAL_PATTERNS`](../backend/app/models/ingredient.py)
 - category controls `shape_family`, not `visual_pattern` eligibility
 - custom ingredients receive an automatically assigned random approved pattern at creation time
 - recreating a previously soft-deleted custom ingredient with the same user/category/name should reuse the prior `visual_pattern`
@@ -327,8 +327,8 @@ User
 - One `User` can have many `UserIngredient` records.
 - One `Ingredient` belongs to one `IngredientCategory`.
 - One `User` can have many `SavedBowl` records.
-- One `SavedBowl` can contain many `SavedBowlIngredient` records.
-- `SavedBowlIngredient` preserves snapshot data for historical consistency.
+- Each `SavedBowlIngredient` is one ingredient entry in one `SavedBowl`; it references both the source `Ingredient` and its `IngredientCategory`.
+- `SavedBowlIngredient` also stores ingredient and category display fields as snapshots, preserving what was saved if source data later changes.
 
 ### Ingredient Ownership Rules
 

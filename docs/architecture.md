@@ -127,6 +127,8 @@ See the [frontend README service map](../frontend/README.md#service-map) for the
 
 ### Routing
 
+See the [frontend README routes](../frontend/README.md#routes) for the route paths and descriptions.
+
 Public routes:
 - landing / demo
 - login
@@ -181,6 +183,8 @@ MVP JWT sessions use a 30-day expiration window to support low-friction repeat u
 - `/api/ai`
 
 See the [backend README service map](../backend/README.md#service-map) for the backend service list and descriptions.
+See the [deployed backend API documentation](https://bowlmix-app.onrender.com/api/docs/).
+See [Section 10: API Architecture](#10-api-architecture) for endpoint details.
 
 ### Request Rate Limiting
 

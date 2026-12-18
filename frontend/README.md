@@ -27,6 +27,12 @@ The frontend foundation and typed API service layer are in place. Authentication
 - `Button`: styled actions and links.
 - `Logo`: responsive vertical and horizontal logos.
 - `ContentCard`: reusable content surface.
+- `PageTitle`: shared page heading and spacing.
+- `IngredientChip`: category-colored chips with read-only, selected, addable, and availability states.
+- `BowlFingerprint`: visual bowl composition using category shapes and ingredient patterns.
+- `BowlCard`: bowl name, fingerprint, and ingredient groups.
+- `BowlCardSkeleton`: loading placeholder for a bowl card.
+- `BowlCarousel`: swipeable bowl cards with a next-card preview and navigation dots.
 
 ## Requirements
 

@@ -79,146 +79,26 @@ Python version rule:
 
 ```txt
 bowlmix/
-│
-├── frontend/
 ├── backend/
-├── docs/
+│   ├── app/              # routes, models, services, config, and seed data
+│   ├── docs/             # API and testing documentation
+│   ├── migrations/
+│   ├── README.md
+│   └── run.py
+├── docs/                 # product and architecture documentation
+├── frontend/
+│   ├── public/
+│   ├── src/              # components, context, pages, services, and types
+│   ├── package.json
+│   └── vite.config.ts
+├── public-docs/
 ├── README.md
-└── .env.example
-```
-
-### Frontend Structure
-
-```txt
-frontend/
-│
-├── public/
-│
-├── src/
-│   ├── components/
-│   ├── pages/
-│   ├── context/
-│   ├── services/
-│   ├── hooks/
-│   ├── utils/
-│   ├── styles/
-│   ├── assets/
-│   ├── router/
-│   ├── App.jsx
-│   └── main.jsx
-│
-├── .env
-├── .gitignore
-├── package.json
-├── package-lock.json
-├── vite.config.js
-└── index.html
-```
-
-Responsibilities:
-- `components/` reusable UI components and visual building blocks
-- `pages/` route-level application views and user flows
-- `context/` shared global state using Context API and reducers
-- `services/` reusable Fetch API request logic
-- `hooks/` reusable custom React hooks
-- `utils/` helper functions, validators, and reusable frontend logic
-- `styles/` global styles, responsive layouts, and custom CSS
-- `assets/` static frontend assets such as icons and images
-- `router/` route definitions and protected route logic
-- `App.jsx` main application layout and routing container
-- `main.jsx` frontend application entry point
-- `public/` publicly accessible static files
-- `.env` frontend environment variables
-- `package.json` frontend dependencies and scripts
-- `vite.config.js` Vite configuration
-- `index.html` frontend HTML entry template
-
-```
-src/
-├── components/
-│   ├── BowlCard/
-│   │   ├── BowlCard.jsx
-│   │   └── BowlCard.module.css
-│   └── IngredientChip/
-│       ├── IngredientChip.jsx
-│       └── IngredientChip.module.css
-│
-├── pages/
-│   ├── GeneratorDashboard/
-│   │   ├── GeneratorDashboard.jsx
-│   │   └── GeneratorDashboard.module.css
-│
-├── styles/
-│   ├── globals.css
-│   └── variables.css
+└── LICENSE
 ```
 
 ### Styling Strategy
 
-BowlMix uses Bootstrap plus CSS Modules.
-
-Bootstrap is used for:
-- responsive grid
-- layout helpers
-- spacing utilities
-- base UI behavior when useful
-
-CSS Modules are used for:
-- component-specific styles
-- page/screen-specific styles
-- scoped UI styling
-
-Global CSS is limited to:
-- CSS variables
-- design tokens
-- resets
-- typography
-- app-wide utility classes
-
-Each major component and page should live in its own folder with its `.jsx` file and `.module.css` file.
-
-Do not create `index.js` files inside every component folder by default. Add top-level export files only later if imports become hard to manage.
-
-### Backend Structure
-
-```txt
-backend/
-│
-├── app/
-│   ├── routes/
-│   ├── models/
-│   ├── services/
-│   ├── commands/
-│   ├── seed_data/
-│   ├── admin/
-│   ├── utils/
-│   ├── config/
-│   └── __init__.py
-│
-├── migrations/
-├── Pipfile
-├── Pipfile.lock
-├── .python-version
-├── .env
-└── run.py
-```
-
-Responsibilities:
-- `routes/` request handling and response shaping
-- `models/` ORM models and relationships
-- `services/` generation logic, AI logic, and reusable business rules
-- `utils/` shared helpers and validators
-- `commands/` seed and local development commands
-- `seed_data/` categories, ingredients, demo data
-- `admin/` optional development-only data inspection
-- `config/` app configuration and initialization
-- `__init__.py` app factory creation and extension initialization
-- `migrations/` database schema migration history
-- `Pipfile` Python dependencies and environment configuration
-- `Pipfile.lock` locked dependency versions for reproducible environments
-- `.python-version` pyenv Python version configuration using the exact installed Python 3.13.x patch version
-- `.env` local environment variables and secrets
-- `run.py` backend application entry point for local development
+BowlMix uses Bootstrap plus CSS Modules. Components and pages use TypeScript (`.tsx`) with scoped `.module.css` files. Global CSS contains design tokens, resets, typography, and app-wide styles.
 
 ## 5. Frontend Architecture
 

@@ -1,21 +1,25 @@
 import type { HTMLAttributes } from 'react'
 
-import './BowlCardSkeleton.module.css'
+import styles from './BowlCardSkeleton.module.css'
 
 export type BowlCardSkeletonProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'>
 
-/*
- * Future implementation: render a loading skeleton that visually mimics the
- * generated BowlCard while bowls are being generated in Public Demo, Build
- * Mode, and Generate Mode. It should include placeholder areas for the bowl
- * title, fingerprint, and ingredient chips/list, potentially using Bootstrap
- * placeholder and placeholder-glow classes with custom CSS Module animation.
- * This is distinct from LoadingState, which is generic; BowlCardSkeleton is
- * specific to bowl-generation loading UI. In Generate Mode, the parent can
- * render multiple instances instead of this component managing its own count.
- */
-function BowlCardSkeleton({ ...skeletonProps }: BowlCardSkeletonProps) {
-  return <div {...skeletonProps}>BowlCardSkeleton</div>
+function BowlCardSkeleton({ className, ...skeletonProps }: BowlCardSkeletonProps) {
+  const classes = [styles.card, className].filter(Boolean).join(' ')
+
+  return (
+    <div {...skeletonProps} className={classes} role="status" aria-label="Generating bowls">
+      <div className={`${styles.placeholders} placeholder-glow`} aria-hidden="true">
+        <span className={`placeholder ${styles.title}`} />
+        <span className={`placeholder ${styles.fingerprint}`} />
+        <div className={styles.ingredients}>
+          {Array.from({ length: 7 }, (_, index) => (
+            <span key={index} className={`placeholder ${styles.line}`} />
+          ))}
+        </div>
+      </div>
+    </div>
+  )
 }
 
 export default BowlCardSkeleton

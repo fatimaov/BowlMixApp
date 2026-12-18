@@ -1,1 +1,42 @@
-/* Component-specific styles will be added later. */
+.card {
+  width: 100%;
+  padding: var(--space-xl);
+  border-radius: var(--radius-bowl-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.placeholders {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xl);
+  color: var(--color-neutral-strong);
+}
+
+.title,
+.line {
+  display: block;
+  width: 100%;
+  height: 1.125rem;
+  border-radius: var(--radius-sm);
+}
+
+.fingerprint {
+  display: block;
+  width: 6.875rem;
+  height: 6.875rem;
+  border-radius: 50%;
+}
+
+.ingredients {
+  display: grid;
+  gap: var(--space-xl);
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .placeholders :global(.placeholder) {
+    animation: none;
+  }
+}

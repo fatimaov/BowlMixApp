@@ -54,6 +54,29 @@
   background-color: var(--color-primary-active);
 }
 
+.secondary {
+  background-color: var(--color-neutral);
+  color: var(--color-on-neutral);
+}
+
+.secondary:hover {
+  background-color: var(--color-neutral-hover);
+  color: var(--color-on-neutral);
+}
+
+.secondary:active {
+  background-color: var(--color-neutral-active);
+}
+
+.tertiary {
+  background-color: var(--color-surface);
+  color: var(--color-on-neutral);
+}
+
+.tertiary:hover {
+  background-color: var(--color-surface-hover);
+}
+
 .regular {
   font-weight: var(--font-weight-button-regular);
 }

@@ -12,7 +12,7 @@ It defines:
 - AI integration architecture
 - deployment architecture
 
-For product behavior and UX intent, see `PRD.md`.
+For product behavior and UX intent, see the [PRD](PRD.md).
 
 ## 2. System Overview
 
@@ -42,6 +42,8 @@ The frontend never talks directly to the database or external AI providers.
 - native Fetch through centralized service modules
 - Bootstrap + custom CSS
 - optional Framer Motion for lightweight microinteractions
+
+See the [frontend README requirements](../frontend/README.md#requirements) and [setup](../frontend/README.md#setup) for local tooling and environment configuration.
 
 ### Backend
 
@@ -216,14 +218,7 @@ Key fields:
 
 Defines the fixed bowl composition categories.
 
-Initial categories:
-- bases
-- proteins
-- vegetables
-- toppings
-- crunch elements
-- sauces
-- extras
+The initial categories and their composition rules are defined in the [PRD](PRD.md#bowl-composition-rules).
 
 Key fields:
 - `id`
@@ -368,98 +363,23 @@ Shared generation rules, category constraints, naming fallback behavior, and val
 
 ### Ingredient Pool Rules
 
-For authenticated users, generation can only use ingredients that are:
-- active in `Ingredient`
-- available in `UserIngredient`
-
-Fallback to defaults never bypasses user availability.
-
-Unavailable ingredients may still appear in selectors and AI suggestions, but remain visually differentiated and cannot participate in generation unless re-enabled by the user.
-
-Ingredient selectors should support lightweight availability toggling directly from the generation flow when possible.
-
-If a required category has no currently available ingredients, the frontend should surface a recoverable empty state. If submission still occurs with no valid ingredients, the backend should return a clear validation response for the missing category.
+The backend builds authenticated generation pools from active ingredients marked available for that user; fallback selection applies the same filter. For user-facing availability behavior, see the [PRD](PRD.md#ingredient-availability).
 
 ### Composition Validation Rules
 
-The backend generator must enforce lightweight bowl composition rules for both Build Mode and Generate Mode.
-
-Valid bowl composition ranges:
-
-| Category | Minimum | Maximum |
-|---|---:|---:|
-| bases | 1 | 1 |
-| proteins | 1 | 2 |
-| vegetables | 1 | 3 |
-| toppings | 0 | 2 |
-| crunch elements | 0 | 1 |
-| sauces | 0 | 2 |
-| extras | 0 | 1 |
-
-Required categories:
-- bases
-- proteins
-- vegetables
-
-Optional categories:
-- toppings
-- crunch elements
-- sauces
-- extras
-
-Validation rules:
-- Build Mode rejects submissions that are below the minimum or above the maximum for any category.
-- Generate Mode must generate results within these ranges.
-- Locked ingredients in Generate Mode must still fit inside the maximum allowed count for their category.
-- Generate Mode allows locked ingredients in a maximum of 3 categories.
-- Locked categories are counted by category, not by number of locked ingredients.
-- A category may contain locked ingredients up to that category's maximum composition limit.
-- Excluded ingredients must not be selected as fallback options.
-- If a required category has no valid active and available ingredients, the backend returns a clear validation or empty-state response.
-- Optional categories may be omitted from a generated bowl when appropriate.
+The backend enforces the category ranges, required categories, and lock/exclusion behavior defined in the [PRD's Bowl Composition Rules](PRD.md#bowl-composition-rules) and [Generation Modes](PRD.md#generation-modes). It rejects invalid Build Mode submissions and returns a clear error when a required category has no valid ingredients.
 
 ### Build Mode
 
-Backend behavior:
-- accept user-selected ingredients by category
-- validate composition ranges
-- return one finalized bowl object
-- generate playful bowl name for generated result
-- reject result-screen regeneration behavior
-
-Frontend state behavior:
-- Edit bowl returns the user to the Build Mode form with current selections preserved
-- Start new bowl clears all Build Mode selections and returns to the initial empty Build Mode state
+The backend accepts user-selected ingredients by category, validates them, and returns one finalized bowl. For user-facing behavior, including editing or starting a new bowl, see [PRD: Build Mode](PRD.md#build-mode).
 
 ### Generate Mode
 
-Backend behavior:
-- produce three generated suggestions
-- generate playful bowl names for all generated results
-- support full and semi-generation
-- apply locks
-- validate that locks are applied to no more than 3 categories
-- validate that locked ingredients do not exceed each category's maximum composition limit
-- apply exclusions
-- support result-screen regeneration from the last submitted constraints
-
-Frontend state behavior:
-- Regenerate bowls submits a regeneration request using the last submitted Generate Mode constraints
-- Edit constraints returns the user to the Generate Mode form with current locks and exclusions preserved
-- Start new generation clears all Generate Mode constraints and returns to the initial empty Generate Mode state
-
-Public Demo uses a simplified Generate Mode flow without locks, exclusions, personalization, or authenticated persistence behavior.
+The backend applies and validates the submitted Generate Mode constraints for each generation request. For result counts, locks, exclusions, regeneration, and user flow, see [PRD: Generate Mode](PRD.md#generate-mode). The Public Demo's product behavior is described in the [PRD](PRD.md#public-demo).
 
 ### Constraint Rules
 
-Generate Mode constraints include:
-- locked ingredients must appear in every generated suggestion
-- locked ingredients may be applied to a maximum of 3 categories
-- locked categories are counted by category, not by number of locked ingredients
-- each category may contain locked ingredients up to that category's maximum composition limit
-- excluded ingredients must not appear
-- generated results must avoid duplicates
-- category composition must stay valid
+The backend validates Generate Mode locks, exclusions, uniqueness, and category composition as defined in the [PRD](PRD.md#generate-mode).
 
 ### Result Persistence
 
@@ -472,15 +392,15 @@ Saved bowl persistence must snapshot:
 - category color keys
 - category shape families
 
+For user-facing saved bowl behavior, see the [PRD](PRD.md#saved-bowls).
+
 This keeps saved bowls stable even if later ingredient records change.
 
 ## 9. AI Integration Architecture
 
 ### AI Scope
 
-AI is a lightweight enhancement layer for:
-- bowl naming
-- Build Mode pairing suggestions
+AI is a lightweight enhancement layer for bowl naming and Build Mode pairing suggestions, consistent with the [PRD's product philosophy](PRD.md#product-philosophy).
 
 AI does not own core bowl generation.
 
@@ -503,21 +423,16 @@ The frontend must never:
 
 Name generation runs only after a valid bowl composition already exists. The AI service receives finalized bowl ingredients grouped by category and may receive mode context (`Build Mode` or `Generate Mode`).
 
-Names must be playful and lightweight, not recipe-like or nutrition-focused. Authenticated users may edit generated names before saving; public demo names are not editable. AI naming must never modify the bowl composition.
+For name style and editing behavior, see the [PRD's generation modes](PRD.md#generation-modes) and [Public Demo](PRD.md#public-demo). AI naming never modifies bowl composition.
 
 If the provider fails, times out, returns invalid output, or exceeds quota, the backend returns fallback generated names from the [approved adjective and noun lists](../backend/app/services/bowl_name_service.py).
 
 ### Build Mode Pairing Suggestions
 
-Build Mode pairing suggestions:
-- are optional and target a specific ingredient category
-- receive the target category, current Build Mode selections, the authenticated user's ingredient pool, and availability state
-- return up to 3 suggestions per request
-- limit requests to 3 per category per Build Mode session using React state in the Build Mode workflow; retain counts when returning to edit the same bowl and reset them for a new bowl. This frontend UX limit is separate from backend endpoint rate limiting.
-- map only to existing active ingredients
-- never auto-add ingredients to the bowl or auto-create ingredients
-- prioritize available ingredients
-- may include unavailable ingredients only when there are not enough available matches, and must mark them as unavailable
+For user-facing pairing behavior, see [PRD: Build Mode](PRD.md#build-mode). The service receives the target category, current selections, and the user's ingredient pool, and returns up to 3 suggestions.
+
+- The frontend should track a maximum of 3 requests per category in React state for each Build Mode session; counts persist when returning to edit the same bowl and reset for a new bowl. This UX limit is separate from backend endpoint rate limiting.
+- The backend maps suggestions only to existing active ingredients, prioritizes available ingredients, and marks unavailable suggestions when needed.
 
 The provider is called only when there is useful pairing context: selected ingredients in at least one other category. Selected ingredients from the target category alone do not count. Without useful context, the backend returns randomized available ingredients from the target category without calling the provider.
 
@@ -540,6 +455,7 @@ Relevant environment variables:
 - `LOCAL_AI_MODEL`
 
 Provider credentials are server-side only and must never be exposed to the frontend.
+For provider feature details and the full environment-variable list, see the [backend README AI Features](../backend/README.md#ai-features) and [Environment Variables](../backend/README.md#environment-variables) sections.
 
 ### Failure Handling
 
@@ -628,6 +544,8 @@ Responses should be:
 - environment variables manage API URLs, DB connection, JWT secret, and AI credentials
 
 This separation supports local and production environment independence.
+
+For the deployed frontend and backend URLs, see the [frontend README](../frontend/README.md) and [backend README](../backend/README.md).
 
 ## 12. Implementation Boundaries
 

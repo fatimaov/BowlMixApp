@@ -176,7 +176,7 @@
   /* Button heights */
   --button-height-sm: 2rem;    /* 32px */
   --button-height-md: 2.5rem;  /* 40px */
-  --button-height-lg: 3.5rem;  /* 56px */
+  --button-height-lg: 3.2rem;  /* 56px */
 
   /* Breakpoints - Bootstrap aligned */
   --breakpoint-sm: 576px;

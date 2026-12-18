@@ -1,24 +1,27 @@
 import type { HTMLAttributes } from 'react'
 
+import verticalLogo from '../../assets/logo/vertical-default-color-tagline.svg'
+import horizontalLogo from '../../assets/logo/horizontal-default-color.svg'
+import styles from './Logo.module.css'
+
 export type LogoVariant = 'vertical' | 'horizontal'
-export type LogoSize = 'hero' | 'compact'
 
 export type LogoProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> & {
   alt?: string
-  size?: LogoSize
   variant?: LogoVariant
 }
 
 /*
- * Future implementation notes:
- * - Render the vertical BowlMix logo asset for landing and hero areas.
- * - Render the horizontal BowlMix logo asset for app and header areas.
- * - Support hero and compact size presets.
- * - Preserve accessible alt text and wrapper HTML attributes.
- * - Apply the scoped CSS Module classes for the selected variant and size.
+ * The vertical logo is used on the landing page and the horizontal logo in headers.
  */
-function Logo(_props: LogoProps) {
-  return <span>Logo</span>
+function Logo({ alt = 'BowlMix — Bowl Your Way', variant = 'horizontal', className, ...props }: LogoProps) {
+  const classes = [styles.logo, styles[variant], className].filter(Boolean).join(' ')
+
+  return (
+    <span {...props} className={classes}>
+      <img src={variant === 'vertical' ? verticalLogo : horizontalLogo} alt={alt} />
+    </span>
+  )
 }
 
 export default Logo

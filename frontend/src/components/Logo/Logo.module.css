@@ -1,1 +1,28 @@
-/* Component-specific styles will be added later. */
+.logo {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo img {
+  width: auto;
+  max-width: 100%;
+}
+
+.vertical img {
+  height: clamp(9rem, 48vw, var(--logo-vertical-tagline-height-mobile));
+}
+
+.horizontal img {
+  height: var(--logo-horizontal-height-mobile);
+}
+
+@media (min-width: 768px) {
+  .vertical img {
+    height: var(--logo-vertical-tagline-height-desktop);
+  }
+
+  .horizontal img {
+    height: var(--logo-horizontal-height-desktop);
+  }
+}

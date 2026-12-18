@@ -7,6 +7,7 @@
 
   /* Brand */
   --color-primary: #F28C7E;
+  --color-on-primary: #FFFFFF;
   --color-primary-soft: #F8BEB8;
 
   /* Neutral */
@@ -104,6 +105,8 @@
   --font-weight-body: var(--font-weight-regular);
   --font-weight-label: var(--font-weight-medium);
   --font-weight-button: var(--font-weight-bold);
+  --font-weight-button-regular: var(--font-weight-regular);
+  --font-weight-button-bold: var(--font-weight-bold);
   --font-weight-title: var(--font-weight-bold);
 
   /* Spacing scale */
@@ -161,7 +164,7 @@
 
   /* Shadows */
   --shadow-sm: 0 2px 6px rgba(43, 43, 43, 0.08);
-  --shadow-md: 0 6px 16px rgba(43, 43, 43, 0.10);
+  --shadow-md: 0 5px 3px rgba(43, 43, 43, 0.192);
   --shadow-lg: 0 12px 32px rgba(43, 43, 43, 0.14);
 
   /* Semantic shadows */

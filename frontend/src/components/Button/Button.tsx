@@ -2,16 +2,22 @@ import {
   type ButtonHTMLAttributes,
   type ReactNode,
 } from 'react'
-import {Link, type LinkProps} from 'react-router-dom'
+import { Link, type LinkProps } from 'react-router-dom'
+
+import styles from './Button.module.css'
 
 export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'ai'
 export type ButtonSize = 'L' | 'M' | 'S'
+export type ButtonWeight = 'regular' | 'medium' | 'bold'
 
 type ButtonBaseProps = {
   children: ReactNode
   icon?: ReactNode
+  fullWidth?: boolean
+  fixedWidth?: boolean
   size?: ButtonSize
   variant?: ButtonVariant
+  weight?: ButtonWeight
 }
 
 type ButtonModeProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type'> & {
@@ -29,20 +35,24 @@ export type ButtonProps = ButtonBaseProps & (ButtonModeProps | LinkModeProps)
  * Future implementation notes:
  * - Support the primary, secondary, tertiary, and AI visual variants.
  * - Support L, M, and S button sizes.
+ * - Support regular, medium, and bold font weights.
  * - Render the optional icon alongside the button label.
  * - Render as either a native button or a React Router Link via the `as` prop.
  * - Support `to` for React Router links and `type` (`button` or `submit`) for native buttons.
  * - Forward the corresponding native button or React Router Link props and event handlers.
  * - Apply the scoped CSS Module classes for each variant and size.
  */
-function Button({children, icon, size, variant, as = 'button', ...props}: ButtonProps) {
+function Button({ children, icon, fullWidth = false, fixedWidth = false, size = 'M', variant = 'primary', weight = 'bold', className, as = 'button', ...props }: ButtonProps) {
+  const buttonClassName = [styles.button, styles[variant], styles[`size${size}`], styles[weight], fullWidth ? styles.fullWidth : fixedWidth && styles.fixedWidth, className].filter(Boolean).join(' ')
+  const content = <>{icon && <span className={styles.icon} aria-hidden="true">{icon}</span>}{children}</>
+
   if (as === 'link') {
-    return <Link {...(props as LinkProps)}>{children}</Link>
+    return <Link {...(props as LinkProps)} className={buttonClassName}>{content}</Link>
   }
 
-  const {type = 'button', ...buttonProps} = props as ButtonModeProps
+  const { type = 'button', ...buttonProps } = props as ButtonModeProps
 
-  return <button type={type} {...buttonProps}>{children}</button>
+  return <button type={type} {...buttonProps} className={buttonClassName}>{content}</button>
 }
 
 export default Button

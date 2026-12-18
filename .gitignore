@@ -2,6 +2,7 @@
 docs/*
 !docs/PRD.md
 !docs/architecture.md
+!docs/ui-system.md
 !backend/docs
 node_modules/
 dist/

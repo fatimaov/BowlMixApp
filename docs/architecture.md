@@ -111,11 +111,7 @@ Use local state by default for:
 - loading and error states
 - UI toggles
 
-Use Context + reducer only for shared concerns such as:
-- authenticated user
-- token/session state
-- user ingredient collection
-- saved bowls
+Context + reducer manage shared auth, category, and user ingredient state.
 
 ### API Strategy
 

@@ -1,1 +1,78 @@
-/* Component-specific styles will be added later. */
+.wrapper {
+  width: 100%;
+  min-width: 0;
+}
+
+.track {
+  position: relative;
+  display: flex;
+  gap: var(--space-md);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 4px 0;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.track:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: -2px;
+}
+
+.peeking {
+  --slide-peek: 24px;
+}
+
+.slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.peeking .slide {
+  flex-basis: calc(100% - var(--slide-peek) - var(--space-md));
+}
+
+/* Allow the last card to snap to the start as well. */
+.peeking::after {
+  content: '';
+  flex: 0 0 var(--slide-peek);
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2xs);
+  margin-top: var(--space-xs);
+}
+
+.dots button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.dots button::after {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-neutral-strong);
+  content: '';
+}
+
+.dots button[aria-current='true']::after {
+  background: var(--color-text);
+}
+
+.dots button:focus-visible {
+  outline: 2px solid var(--color-text);
+  border-radius: 50%;
+}

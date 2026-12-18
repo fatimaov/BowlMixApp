@@ -39,28 +39,17 @@
 }
 
 .results {
-  display: grid;
-  gap: var(--space-md);
-  margin-top: var(--space-xl);
+  padding-top: var(--space-md);
+}
+
+.results > section {
+  margin-bottom: var(--space-lg);
   text-align: left;
 }
 
-.result {
-  padding: var(--space-lg);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-}
-
-.result h2 {
-  margin-bottom: var(--space-sm);
-}
-
-.result p {
-  font-size: var(--font-size-base);
-}
-
-.result strong {
-  text-transform: capitalize;
+.caption {
+  margin: var(--space-xs) 0;
+  font-size: var(--font-size-sm);
 }
 
 .error {

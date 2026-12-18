@@ -1,6 +1,8 @@
 import { useState } from 'react'
 
 import AppHeader from '../../components/layout/AppHeader'
+import BowlCarousel from '../../components/bowls/BowlCarousel'
+import BowlCardSkeleton from '../../components/bowls/BowlCardSkeleton'
 import Button from '../../components/Button'
 import ContentCard from '../../components/ContentCard'
 import PageTitle from '../../components/PageTitle'
@@ -13,13 +15,16 @@ function PublicDemoPage() {
   const [bowls, setBowls] = useState<Bowl[]>([])
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState('')
+  const [hasStarted, setHasStarted] = useState(false)
 
   async function handleGenerate() {
     if (isLoading) return
+    setHasStarted(true)
     setIsLoading(true)
     setError('')
     try {
       const data = await generateDemoBowls()
+      if (!data.bowls.length) throw new Error('No bowls were generated. Please try again.')
       setBowls(data.bowls)
     } catch (error) {
       setError(error instanceof Error ? error.message : 'Unable to generate demo bowls.')
@@ -32,6 +37,20 @@ function PublicDemoPage() {
     <div className={styles.page}>
       <AppHeader variant="public" />
       <main>
+        {hasStarted ? (
+          <div className={`${styles.content} ${styles.results}`}>
+            <section aria-label="Generated bowls" aria-busy={isLoading}>
+              {isLoading ? <BowlCardSkeleton /> : bowls.length > 0 && <BowlCarousel bowls={bowls} />}
+            </section>
+            {error && <p className={styles.error} role="alert">{error}</p>}
+            <Button size="L" fullWidth onClick={handleGenerate} disabled={isLoading}>
+              {isLoading && <span className="spinner-border spinner-border-sm" aria-hidden="true" />}
+              {isLoading ? 'Generating 3 bowls…' : bowls.length ? 'Regenerate 3 Bowls' : 'Try Again'}
+            </Button>
+            <p className={styles.caption}>Unlock saved bowls and personalized ingredients.</p>
+            <Button as="link" to="/signup" variant="tertiary" size="M" weight="regular" fullWidth>Sign Up</Button>
+          </div>
+        ) : <>
         <div className={styles.content}>
           <PageTitle title="Public Demo" />
           <ContentCard className={styles.intro} role="region" aria-labelledby="demo-intro-title">
@@ -42,26 +61,11 @@ function PublicDemoPage() {
             <p>No account required.</p>
           </ContentCard>
           <Button size='L' fullWidth onClick={handleGenerate} disabled={isLoading}>
-            {isLoading ? 'Generating…' : bowls.length ? 'Generate 3 Bowls Again' : 'Generate 3 Bowls'}
+            Generate 3 Bowls
           </Button>
-          {error && <p className={styles.error} role="alert">{error}</p>}
-          {bowls.length > 0 && (
-            <section className={styles.results} aria-label="Generated bowls" aria-live="polite">
-              {bowls.map((bowl, index) => (
-                <article key={`${bowl.name}-${index}`} className={styles.result}>
-                  <h2>{bowl.name}</h2>
-                  {Object.entries(bowl.ingredients).map(([category, ingredients]) => ingredients.length > 0 && (
-                    <p key={category}>
-                      <strong>{category.replaceAll('_', ' ')} </strong>
-                      {ingredients.map(ingredient => ingredient.name).join(', ')}
-                    </p>
-                  ))}
-                </article>
-              ))}
-            </section>
-          )}
         </div>
         <img className={styles.photo} src={bowlPhoto} alt="Colorful bowls of fresh ingredients" />
+        </>}
       </main>
     </div>
   )

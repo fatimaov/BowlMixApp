@@ -505,7 +505,7 @@ Name generation runs only after a valid bowl composition already exists. The AI 
 
 Names must be playful and lightweight, not recipe-like or nutrition-focused. Authenticated users may edit generated names before saving; public demo names are not editable. AI naming must never modify the bowl composition.
 
-If the provider fails, times out, returns invalid output, or exceeds quota, the backend returns fallback generated names.
+If the provider fails, times out, returns invalid output, or exceeds quota, the backend returns fallback generated names from the [approved adjective and noun lists](../backend/app/services/bowl_name_service.py).
 
 ### Build Mode Pairing Suggestions
 
@@ -513,7 +513,7 @@ Build Mode pairing suggestions:
 - are optional and target a specific ingredient category
 - receive the target category, current Build Mode selections, the authenticated user's ingredient pool, and availability state
 - return up to 3 suggestions per request
-- may be requested at most 3 times per category per Build Mode session
+- limit requests to 3 per category per Build Mode session using React state in the Build Mode workflow; retain counts when returning to edit the same bowl and reset them for a new bowl. This frontend UX limit is separate from backend endpoint rate limiting.
 - map only to existing active ingredients
 - never auto-add ingredients to the bowl or auto-create ingredients
 - prioritize available ingredients
@@ -526,6 +526,10 @@ If AI fails, times out, returns invalid output, or suggests ingredients that can
 ### AI Provider Configuration
 
 Use `AI_PROVIDER` to switch between `gemini`, `local`, or `mock`. MVP provider HTTP calls use Python `requests` rather than provider SDKs. Provider-specific request and response mapping stays inside the AI service layer; the rest of the backend remains provider-agnostic.
+
+- `gemini`: calls the external Gemini API.
+- `local`: calls an LM Studio local OpenAI-compatible server.
+- `mock`: makes no provider call; naming and pairing use built-in fallback logic, useful for development without AI credentials.
 
 Relevant environment variables:
 - `AI_PROVIDER`

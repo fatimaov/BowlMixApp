@@ -53,7 +53,7 @@ If you do not use `pyenv`, manually install the Python version specified in `.py
 - `CORS_ORIGINS`: comma-separated allowed frontend origins
 - `RATELIMIT_STORAGE_URI`: rate-limit storage backend, using `memory://` for the MVP
 - `RATELIMIT_APPLICATION`: global rate limit, defaulting to `200 per hour`
-- `AI_PROVIDER`: `gemini`, `local`, or `mock`
+- `AI_PROVIDER`: `gemini`, `local`, or `mock`; see [AI Provider Configuration](../docs/architecture.md#ai-provider-configuration) for details
 - `AI_TIMEOUT_SECONDS`: provider request timeout in seconds
 - `GEMINI_API_KEY`: Gemini server-side API key
 - `GEMINI_MODEL`: Gemini model identifier

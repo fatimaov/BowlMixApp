@@ -1,25 +1,107 @@
-import type { ButtonHTMLAttributes } from 'react'
+import { useId, useRef } from 'react'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
+
+import Button from '../../Button'
+import Logo from '../../Logo'
+import { useAuth } from '../../../context/auth/useAuth'
+import styles from './AppHeader.module.css'
 
 export type AppHeaderVariant = 'public' | 'private'
 
 export type AppHeaderProps = {
-  backButtonProps?: ButtonHTMLAttributes<HTMLButtonElement>
-  className?: string
-  menuButtonProps?: ButtonHTMLAttributes<HTMLButtonElement>
   variant?: AppHeaderVariant
+  className?: string
 }
 
-/*
- * Future implementation notes:
- * - Render the shared horizontal compact Logo.
- * - In the public variant, render a back button/action area.
- * - In the private variant, render a burger/menu button placeholder.
- * - Add placeholder links for Dashboard, My Ingredients, Saved Bowls,
- *   My Profile, and Logout before wiring navigation behavior.
- * - Forward button props and apply scoped layout styles.
- */
-function AppHeader(_props: AppHeaderProps) {
-  return <header>AppHeader</header>
+const navigation = [
+  { label: 'Dashboard', to: '/app/generator-dashboard', icon: 'bi-house-door' },
+  { label: 'My Ingredients', to: '/app/my-ingredients', icon: 'bi-feather' },
+  { label: 'Saved Bowls', to: '/app/saved-bowls', icon: 'bi-heart' },
+  { label: 'Profile', to: '/app/profile', icon: 'bi-person' },
+]
+
+function PrivateMenu() {
+  const menuId = `app-menu-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+  const closeRef = useRef<HTMLButtonElement>(null)
+  const { logout } = useAuth()
+  const navigate = useNavigate()
+
+  function closeMenu() {
+    closeRef.current?.click()
+  }
+
+  function handleLogout() {
+    closeMenu()
+    logout()
+    navigate('/', { replace: true })
+  }
+
+  return (
+    <>
+      <button
+        type="button"
+        className={styles.menuToggle}
+        data-bs-toggle="offcanvas"
+        data-bs-target={`#${menuId}`}
+        aria-controls={menuId}
+        aria-label="Open navigation menu"
+      >
+        <i className="bi bi-list" aria-hidden="true" />
+      </button>
+
+      <div
+        className={`offcanvas offcanvas-end ${styles.drawer}`}
+        tabIndex={-1}
+        id={menuId}
+        aria-labelledby={`${menuId}-title`}
+      >
+        <div className={styles.drawerHeader}>
+          <div id={`${menuId}-title`}><Logo variant="horizontal" alt="BowlMix navigation" /></div>
+          <button
+            ref={closeRef}
+            type="button"
+            className={styles.closeButton}
+            data-bs-dismiss="offcanvas"
+            aria-label="Close navigation menu"
+          >
+            <i className="bi bi-x-lg" aria-hidden="true" />
+          </button>
+        </div>
+        <nav className={styles.drawerNav} aria-label="App navigation">
+          {navigation.map(({ label, to, icon }) => (
+            <NavLink
+              key={to}
+              to={to}
+              onClick={closeMenu}
+              className={({ isActive }) => `${styles.navItem} ${isActive ? styles.active : ''}`}
+            >
+              <i className={`bi ${icon}`} aria-hidden="true" />
+              {label}
+            </NavLink>
+          ))}
+          <button type="button" className={styles.logout} onClick={handleLogout}>
+            <i className="bi bi-box-arrow-right" aria-hidden="true" />
+            Log Out
+          </button>
+        </nav>
+      </div>
+    </>
+  )
+}
+
+function AppHeader({ variant = 'public', className }: AppHeaderProps) {
+  const navigate = useNavigate()
+
+  return (
+    <header className={[styles.header, className].filter(Boolean).join(' ')}>
+      <Link to={variant === 'private' ? '/app/generator-dashboard' : '/'} className={styles.brand}>
+        <Logo variant="horizontal" alt="BowlMix" />
+      </Link>
+      {variant === 'public'
+        ? <Button onClick={() => navigate(-1)} variant="tertiary" size="S" weight="regular" fixedWidth>Go Back</Button>
+        : <PrivateMenu />}
+    </header>
+  )
 }
 
 export default AppHeader

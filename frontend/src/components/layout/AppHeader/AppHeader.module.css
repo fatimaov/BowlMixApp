@@ -1,1 +1,119 @@
-/* Component-specific styles will be added later. */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-page-x-mobile);
+  background: var(--color-app-bg);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+}
+
+.menuToggle,
+.closeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+}
+
+.menuToggle {
+  width: 44px;
+  height: 44px;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.drawer {
+  --bs-offcanvas-width: min(68vw, 22rem);
+  background: var(--color-surface);
+  border: 0;
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+}
+
+.drawer:global(.offcanvas-end) {
+  right: max(0px, calc((100vw - var(--layout-max-width-sm)) / 2));
+}
+
+.drawerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  padding: var(--space-md) var(--space-sm);
+}
+
+.drawerHeader img {
+  max-width: 100%;
+}
+
+.drawerHeader > div {
+  min-width: 0;
+}
+
+.closeButton {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  font-size: 1rem;
+}
+
+.drawerNav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-2xl) var(--space-sm);
+}
+
+.navItem,
+.logout {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: 40px;
+  padding: var(--space-sm);
+  border: 0;
+  border-radius: var(--radius-button);
+  background: transparent;
+  color: var(--color-text);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  text-align: left;
+  text-decoration: none;
+}
+
+.navItem i,
+.logout i {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.navItem:hover,
+.logout:hover {
+  background: var(--color-surface-hover);
+}
+
+.navItem.active {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.logout {
+  margin-top: var(--space-2xl);
+  color: var(--color-primary-active);
+}
+
+.brand:focus-visible,
+.menuToggle:focus-visible,
+.closeButton:focus-visible,
+.navItem:focus-visible,
+.logout:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}

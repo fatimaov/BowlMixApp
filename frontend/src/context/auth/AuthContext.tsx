@@ -79,45 +79,23 @@ export function AuthProvider({ children }: AuthProviderProps) {
   const updateCurrentUser = useCallback(
     async (payload: UpdateCurrentUserPayload) => {
       if (!state.token) {
-        dispatch({ type: "AUTH_ERROR", payload: "Authentication is required." });
-        return;
+        throw new Error("Authentication is required.");
       }
-
-      dispatch({ type: "AUTH_START" });
-
-      try {
-        const user = await updateCurrentUserRequest(state.token, payload);
-        dispatch({ type: "UPDATE_CURRENT_USER", payload: user });
-      } catch (error) {
-        dispatch({
-          type: "AUTH_ERROR",
-          payload: error instanceof Error ? error.message : "Unable to update user.",
-        });
-      }
+      const user = await updateCurrentUserRequest(state.token, payload);
+      dispatch({ type: "UPDATE_CURRENT_USER", payload: user });
+      return user;
     },
     [state.token],
   );
 
   const deleteCurrentUser = useCallback(async () => {
     if (!state.token) {
-      dispatch({ type: "AUTH_ERROR", payload: "Authentication is required." });
-      return null;
+      throw new Error("Authentication is required.");
     }
-
-    dispatch({ type: "AUTH_START" });
-
-    try {
-      const message = await deactivateCurrentUser(state.token);
-      localStorage.removeItem(TOKEN_STORAGE_KEY);
-      dispatch({ type: "DELETE_CURRENT_USER" });
-      return message;
-    } catch (error) {
-      dispatch({
-        type: "AUTH_ERROR",
-        payload: error instanceof Error ? error.message : "Unable to delete account.",
-      });
-      return null;
-    }
+    const message = await deactivateCurrentUser(state.token);
+    localStorage.removeItem(TOKEN_STORAGE_KEY);
+    dispatch({ type: "DELETE_CURRENT_USER" });
+    return message;
   }, [state.token]);
 
   useEffect(() => {

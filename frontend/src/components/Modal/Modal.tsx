@@ -13,6 +13,8 @@ export type ModalProps = {
   cancelLabel?: string
   isSubmitting?: boolean
   confirmDisabled?: boolean
+  className?: string
+  submittingLabel?: string
 }
 
 /*
@@ -27,7 +29,7 @@ export type ModalProps = {
  * eventually support configurable labels like confirmLabel and cancelLabel,
  * along with a confirm button variant for destructive actions.
  */
-function Modal({ isOpen = false, title, children, onClose, onConfirm, confirmLabel = 'Confirm', cancelLabel = 'Cancel', isSubmitting = false, confirmDisabled = false }: ModalProps) {
+function Modal({ isOpen = false, title, children, onClose, onConfirm, confirmLabel = 'Confirm', cancelLabel = 'Cancel', isSubmitting = false, confirmDisabled = false, className, submittingLabel = 'Saving…' }: ModalProps) {
   const dialog = useRef<HTMLDialogElement>(null)
   const titleId = useId()
 
@@ -44,7 +46,7 @@ function Modal({ isOpen = false, title, children, onClose, onConfirm, confirmLab
   }
 
   return (
-    <dialog ref={dialog} className={styles.dialog} aria-labelledby={titleId}
+    <dialog ref={dialog} className={[styles.dialog, className].filter(Boolean).join(' ')} aria-labelledby={titleId}
       onCancel={event => { event.preventDefault(); close() }}
       onClick={event => { if (event.target === event.currentTarget) close() }}>
       <div className={`modal-dialog ${styles.dialogContent}`}>
@@ -56,7 +58,7 @@ function Modal({ isOpen = false, title, children, onClose, onConfirm, confirmLab
           <div className="modal-body">{children}</div>
           <div className="modal-footer">
             <Button variant="secondary" size="M" weight="regular" fixedWidth onClick={close} disabled={isSubmitting}>{cancelLabel}</Button>
-            <Button type="submit" variant="primary" size="M" weight="regular" fixedWidth disabled={isSubmitting || confirmDisabled}>{isSubmitting ? 'Saving…' : confirmLabel}</Button>
+            <Button type="submit" variant="primary" size="M" weight="regular" fixedWidth disabled={isSubmitting || confirmDisabled}>{isSubmitting ? submittingLabel : confirmLabel}</Button>
           </div>
         </form>
       </div>

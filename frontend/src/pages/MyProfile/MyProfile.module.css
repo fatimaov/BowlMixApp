@@ -1,1 +1,136 @@
-.page {}
+.page {
+  min-height: 100vh;
+  background: var(--color-app-bg);
+  color: var(--color-text);
+}
+
+.content {
+  padding: 0 var(--space-page-x-mobile) var(--space-2xl);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+  padding: var(--space-form-card-y) var(--space-form-card-x);
+}
+
+.avatar {
+  width: 6.5rem;
+  height: 6.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.card h2 {
+  font-size: var(--text-section-title);
+}
+
+.email {
+  display: grid;
+  gap: var(--space-xs);
+  width: 100%;
+}
+
+.email p {
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  overflow-wrap: anywhere;
+}
+
+.actions,
+.fields,
+.field {
+  display: grid;
+}
+
+.actions {
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+
+.deleteButton.deleteButton {
+  color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.fields {
+  gap: var(--space-md);
+}
+
+.field {
+  gap: var(--space-xs);
+  font-size: var(--text-label);
+}
+
+.field input {
+  font-size: var(--text-input);
+}
+
+.passwordInput {
+  position: relative;
+}
+
+.passwordInput input {
+  padding-right: 2.5rem;
+}
+
+.passwordInput button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 2.5rem;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+}
+
+.deleteModal.deleteModal {
+  width: min(calc(100% - 2 * var(--space-page-x-mobile)), 20rem);
+}
+
+.warning {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-sm);
+  text-align: center;
+}
+
+.warningIcon {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--color-error-bg);
+  color: var(--color-primary);
+  font-size: 2rem;
+}
+
+.warning h3 {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+}
+
+.warning ul {
+  display: grid;
+  gap: var(--space-xs);
+  margin: var(--space-xs) 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+  font-size: var(--font-size-base);
+}
+
+.warning li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.warning li i {
+  font-size: 1.15rem;
+}

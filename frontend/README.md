@@ -6,7 +6,7 @@ The frontend app is available at [https://bowlmix-app.vercel.app/](https://bowlm
 
 ## Current Project Status
 
-The frontend foundation, landing page, and public demo are implemented. The demo supports bowl generation, loading, browsing, and regeneration. Shared UI components and API services are in place, while authenticated page flows are still being built.
+The frontend includes the landing page, public demo, authentication forms, saved bowls, and profile management. Shared UI and API services support these flows. The remaining authenticated feature pages are still being built.
 
 ## Features
 
@@ -25,6 +25,9 @@ The frontend foundation, landing page, and public demo are implemented. The demo
 - `App`: centered, mobile-first layout for all routes.
 - `Landing`: links to the demo, signup, and login.
 - `PublicDemo`: generates bowls and displays read-only results, loading, and errors.
+- `Login` and `Signup`: authentication and account creation forms.
+- `SavedBowls`: browses, renames, and removes saved bowl snapshots.
+- `MyProfile`: updates profile details and password, and confirms account deactivation.
 - `AppHeader`: public Go Back button and private burger menu with navigation and logout.
 - `Button`: styled actions and links.
 - `Logo`: responsive vertical and horizontal logos.

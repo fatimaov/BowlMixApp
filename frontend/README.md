@@ -6,7 +6,7 @@ The frontend app is available at [https://bowlmix-app.vercel.app/](https://bowlm
 
 ## Current Project Status
 
-The frontend includes the landing page, public demo, authentication forms, saved bowls, and profile management. Shared UI and API services support these flows. The remaining authenticated feature pages are still being built.
+The frontend includes the landing page, public demo, authentication forms, saved bowls, profile management, and My Ingredients. Shared UI and API services support these flows. The generator dashboard and its workflows are still being built.
 
 ## Features
 
@@ -29,18 +29,21 @@ The frontend includes the landing page, public demo, authentication forms, saved
 - `SavedBowls`: browses, renames, and removes saved bowl snapshots.
 - `MyProfile`: updates profile details and password, and confirms account deactivation.
 - `MyIngredients`: searches, adds, edits, and deletes custom ingredients and manages availability.
-- `AppHeader`: public Go Back button and private burger menu with navigation and logout.
+- `AppHeader`: Go Back sends signed-in users to the dashboard and logged-out users from Login to Home. Other public pages use browser history with a Home fallback. The private burger menu provides navigation and logout.
 - `Button`: styled actions and links.
 - `PasswordField`: shared password input with a visibility toggle.
 - `AvailabilitySwitch`: shared Bootstrap switch for ingredient availability.
 - `Logo`: responsive vertical and horizontal logos.
 - `ContentCard`: reusable content surface.
+- `Modal`: shared form and confirmation dialogs.
+- `ErrorMessage`: shared error alert.
 - `PageTitle`: shared page heading and spacing.
 - `IngredientChip`: category-colored chips with read-only, selected, addable, and availability states.
 - `IngredientManagementItem`: displays ingredient details, availability, and permitted actions.
 - `SearchInput`: reusable ingredient search field.
 - `BowlFingerprint`: visual bowl composition using category shapes and ingredient patterns.
 - `BowlCard`: bowl name, fingerprint, and ingredient groups.
+- `SavedBowlCard`: compact saved bowl card with rename and removal actions.
 - `BowlCardSkeleton`: loading placeholder for a bowl card.
 - `BowlCarousel`: swipeable bowl cards with a next-card preview and navigation dots.
 
@@ -103,12 +106,12 @@ npm run dev
 npm run build
 npm run preview
 npm run lint
-npx tsc --noEmit
+npx tsc --noEmit -p tsconfig.app.json
 ```
 
 ## How To Check
 
-- Type-check: `npx tsc --noEmit`
+- Type-check: `npx tsc --noEmit -p tsconfig.app.json`
 - Lint: `npm run lint`
 - Build: `npm run build`
 
@@ -125,6 +128,6 @@ npx tsc --noEmit
 
 ## Testing
 
-- TypeScript validation passes with `npx tsc --noEmit`.
-- Lint passes with warnings for unfinished scaffold code.
-- Page bodies and feature-specific UI behavior remain under active implementation.
+- TypeScript validation passes with `npx tsc --noEmit -p tsconfig.app.json`.
+- Lint passes with Fast Refresh warnings in the context files.
+- The generator dashboard and workflow components remain under implementation.

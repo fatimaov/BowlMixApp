@@ -19,7 +19,11 @@ function Logo({ alt = 'BowlMix — Bowl Your Way', variant = 'horizontal', class
 
   return (
     <span {...props} className={classes}>
-      <img src={variant === 'vertical' ? verticalLogo : horizontalLogo} alt={alt} />
+      <img
+        src={variant === 'vertical' ? verticalLogo : horizontalLogo}
+        alt={alt}
+        {...(variant === 'vertical' ? { width: 1055, height: 1004, loading: 'eager' as const, fetchPriority: 'high' as const } : {})}
+      />
     </span>
   )
 }

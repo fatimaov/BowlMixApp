@@ -6,7 +6,7 @@ import BowlCardSkeleton from '../../components/bowls/BowlCardSkeleton'
 import Button from '../../components/Button'
 import ContentCard from '../../components/ContentCard'
 import PageTitle from '../../components/PageTitle'
-import bowlPhoto from '../../assets/luisa-brimble-2RrBE90w0T8-unsplash.webp'
+import bowlPhoto from '../../assets/bowl-photo-840.webp'
 import { generateDemoBowls } from '../../services/demoService'
 import type { Bowl } from '../../types/bowl'
 import styles from './PublicDemo.module.css'
@@ -64,7 +64,12 @@ function PublicDemoPage() {
             Generate 3 Bowls
           </Button>
         </div>
-        <img className={styles.photo} src={bowlPhoto} alt="Colorful bowls of fresh ingredients" />
+        <img
+          className={styles.photo}
+          src={bowlPhoto}
+          alt="Colorful bowls of fresh ingredients"
+          fetchPriority="high"
+        />
         </>}
       </main>
     </div>

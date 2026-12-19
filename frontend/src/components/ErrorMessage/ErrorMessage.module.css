@@ -1,0 +1,19 @@
+.error {
+  --bs-alert-bg: var(--color-error-bg);
+  --bs-alert-color: var(--color-primary);
+  --bs-alert-border-color: transparent;
+  --bs-alert-border-radius: var(--radius-button);
+  --bs-alert-padding-x: var(--space-md);
+  --bs-alert-padding-y: var(--space-sm);
+  --bs-alert-margin-bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  text-align: left;
+}
+
+.error i {
+  flex-shrink: 0;
+  font-size: 1.25rem;
+  line-height: 1;
+}

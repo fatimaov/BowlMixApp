@@ -1,1 +1,55 @@
-.page {}
+.page {
+  min-height: 100vh;
+  background: var(--color-app-bg);
+  color: var(--color-text);
+}
+
+.content {
+  padding: 0 var(--space-page-x-mobile) var(--space-2xl);
+}
+
+.card {
+  padding: var(--space-form-card-y) var(--space-form-card-x);
+}
+
+.form,
+.field {
+  display: grid;
+}
+
+.form {
+  gap: var(--space-lg);
+}
+
+.field {
+  gap: var(--space-xs);
+}
+
+.field label {
+  font-size: var(--text-label);
+}
+
+.field input {
+  min-height: 2.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  font-size: var(--text-input);
+}
+
+.field input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.signup {
+  margin-top: var(--space-md);
+  text-align: center;
+}
+
+.signup a {
+  color: var(--color-primary-active);
+  font-weight: var(--font-weight-bold);
+}
+
+.signup a:hover {
+  text-decoration: underline;
+}

@@ -30,6 +30,7 @@ The frontend includes the landing page, public demo, authentication forms, saved
 - `MyProfile`: updates profile details and password, and confirms account deactivation.
 - `AppHeader`: public Go Back button and private burger menu with navigation and logout.
 - `Button`: styled actions and links.
+- `PasswordField`: shared password input with a visibility toggle.
 - `Logo`: responsive vertical and horizontal logos.
 - `ContentCard`: reusable content surface.
 - `PageTitle`: shared page heading and spacing.

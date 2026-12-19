@@ -1,1 +1,50 @@
-/* Component-specific styles will be added later. */
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: min(calc(100% - 2 * var(--space-page-x-mobile)), calc(var(--layout-max-width-sm) - 2 * var(--space-page-x-mobile)));
+  max-width: none;
+  max-height: calc(100% - 2 * var(--space-md));
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-modal);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.dialog::backdrop {
+  background: var(--color-overlay);
+}
+
+.dialogContent {
+  max-width: none;
+  margin: 0;
+}
+
+.dialogContent :global(.modal-content) {
+  border: 0;
+  border-radius: var(--radius-modal);
+  background: var(--color-surface);
+}
+
+.dialogContent :global(.modal-header),
+.dialogContent :global(.modal-body),
+.dialogContent :global(.modal-footer) {
+  padding: var(--space-md);
+  border: 0;
+}
+
+.dialogContent :global(.modal-title) {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+}
+
+.dialogContent :global(.modal-footer) {
+  justify-content: center;
+  gap: var(--space-xs);
+  padding-top: 0;
+}
+
+.dialogContent :global(.modal-footer) > * {
+  margin: 0;
+}

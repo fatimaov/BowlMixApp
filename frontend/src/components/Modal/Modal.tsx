@@ -1,6 +1,7 @@
-import type { ReactNode } from 'react'
+import { useEffect, useId, useRef, type ReactNode } from 'react'
+import Button from '../Button'
 
-import './Modal.module.css'
+import styles from './Modal.module.css'
 
 export type ModalProps = {
   isOpen?: boolean
@@ -10,6 +11,8 @@ export type ModalProps = {
   onConfirm?: () => void
   confirmLabel?: string
   cancelLabel?: string
+  isSubmitting?: boolean
+  confirmDisabled?: boolean
 }
 
 /*
@@ -24,8 +27,41 @@ export type ModalProps = {
  * eventually support configurable labels like confirmLabel and cancelLabel,
  * along with a confirm button variant for destructive actions.
  */
-function Modal(_props: ModalProps) {
-  return <div>Modal</div>
+function Modal({ isOpen = false, title, children, onClose, onConfirm, confirmLabel = 'Confirm', cancelLabel = 'Cancel', isSubmitting = false, confirmDisabled = false }: ModalProps) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const titleId = useId()
+
+  useEffect(() => {
+    const node = dialog.current
+    if (!isOpen || !node) return
+    node.showModal()
+    return () => node.close()
+  }, [isOpen])
+
+  if (!isOpen) return null
+  function close() {
+    if (!isSubmitting) onClose?.()
+  }
+
+  return (
+    <dialog ref={dialog} className={styles.dialog} aria-labelledby={titleId}
+      onCancel={event => { event.preventDefault(); close() }}
+      onClick={event => { if (event.target === event.currentTarget) close() }}>
+      <div className={`modal-dialog ${styles.dialogContent}`}>
+        <form className="modal-content" onSubmit={event => { event.preventDefault(); onConfirm?.() }}>
+          <div className="modal-header">
+            <h2 className="modal-title" id={titleId}>{title}</h2>
+            <button type="button" className="btn-close" aria-label="Close dialog" onClick={close} disabled={isSubmitting} />
+          </div>
+          <div className="modal-body">{children}</div>
+          <div className="modal-footer">
+            <Button variant="secondary" size="M" weight="regular" fixedWidth onClick={close} disabled={isSubmitting}>{cancelLabel}</Button>
+            <Button type="submit" variant="primary" size="M" weight="regular" fixedWidth disabled={isSubmitting || confirmDisabled}>{isSubmitting ? 'Saving…' : confirmLabel}</Button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+  )
 }
 
 export default Modal

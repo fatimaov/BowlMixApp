@@ -1,1 +1,69 @@
-.page {}
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  background: var(--color-app-bg);
+  color: var(--color-text);
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0 var(--space-page-x-mobile) var(--space-2xl);
+}
+
+.page > header,
+.content > h1,
+.legend {
+  flex-shrink: 0;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-xs) var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  font-size: var(--text-button-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.legend i {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--category-color);
+}
+
+.list {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  align-content: start;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+  overflow-y: auto;
+}
+
+.message {
+  margin: var(--space-lg) 0;
+  text-align: center;
+}
+
+.nameInput {
+  border-radius: var(--radius-button);
+  font-size: var(--text-input);
+}
+
+.editError:not(:empty) {
+  margin-top: var(--space-sm);
+}

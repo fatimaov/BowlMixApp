@@ -6,17 +6,19 @@ The frontend app is available at [https://bowlmix-app.vercel.app/](https://bowlm
 
 ## Current Project Status
 
-The frontend foundation and typed API service layer are in place. Authentication, category loading, and user-ingredient state are wired through React providers. The page bodies and most feature components are still scaffolds and have not yet been assembled into the final product flows.
+The frontend foundation, landing page, and public demo are implemented. The demo supports bowl generation, loading, browsing, and regeneration. Shared UI components and API services are in place, while authenticated page flows are still being built.
 
 ## Features
 
-- Vite, React, TypeScript, React Router, Bootstrap, and CSS Modules setup.
-- Public and protected route structure with a `ProtectedRoute` guard.
-- Authentication state with login, logout, session restoration, profile updates, and account deactivation.
-- Category reference data and user-ingredient state management with reducers and contexts.
-- Typed REST services for authentication, categories, ingredients, demo generation, bowl generation, pairing suggestions, and saved bowls.
-- Shared component scaffolding for navigation, buttons, modals, loading/error states, ingredients, bowls, and generator workflows.
-- Vercel SPA rewrites for client-side routing.
+- React, TypeScript, and Vite application with Bootstrap and CSS Modules for styling.
+- Shared TypeScript types for API responses, authentication, categories, ingredients, bowls, and saved bowls.
+- React contexts and reducers for authentication, category metadata, and user ingredients.
+- Typed API services with shared request, authentication header, and error handling.
+- React Router routes with a `ProtectedRoute` guard for authenticated pages.
+- Shared mobile-first UI components for headers, buttons, page titles, cards, and ingredient chips.
+- Bowl visualization components for fingerprints, loading skeletons, and swipeable results.
+- Asset preloading for the landing logo and public demo photo.
+- Vercel SPA rewrites for direct links and client-side routing.
 
 ## Implemented UI
 

@@ -1,5 +1,5 @@
 import { useId, useRef } from 'react'
-import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 
 import Button from '../../Button'
 import Logo from '../../Logo'
@@ -91,6 +91,22 @@ function PrivateMenu() {
 
 function AppHeader({ variant = 'public', className }: AppHeaderProps) {
   const navigate = useNavigate()
+  const { pathname } = useLocation()
+  const { isAuthenticated, isLoading } = useAuth()
+
+  function goBack() {
+    if (isAuthenticated) {
+      navigate('/app/generator-dashboard', { replace: true })
+      return
+    }
+
+    if (pathname === '/login' || !window.history.state?.idx) {
+      navigate('/', { replace: true })
+      return
+    }
+
+    navigate(-1)
+  }
 
   return (
     <header className={[styles.header, className].filter(Boolean).join(' ')}>
@@ -98,7 +114,7 @@ function AppHeader({ variant = 'public', className }: AppHeaderProps) {
         <Logo variant="horizontal" alt="BowlMix" />
       </Link>
       {variant === 'public'
-        ? <Button onClick={() => navigate(-1)} variant="tertiary" size="S" weight="regular" fixedWidth>Go Back</Button>
+        ? <Button onClick={goBack} disabled={isLoading} variant="tertiary" size="S" weight="regular" fixedWidth>Go Back</Button>
         : <PrivateMenu />}
     </header>
   )

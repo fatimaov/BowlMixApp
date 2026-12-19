@@ -5,34 +5,10 @@ import Button from '../../components/Button'
 import ContentCard from '../../components/ContentCard'
 import ErrorMessage from '../../components/ErrorMessage'
 import AppHeader from '../../components/layout/AppHeader'
+import PasswordField from '../../components/PasswordField'
 import PageTitle from '../../components/PageTitle'
 import { register } from '../../services/authService'
 import styles from './Signup.module.css'
-
-type PasswordFieldProps = {
-  id: string
-  label: string
-  placeholder: string
-  value: string
-  onChange: (value: string) => void
-  minLength?: number
-}
-
-function PasswordField({ id, label, placeholder, value, onChange, minLength }: PasswordFieldProps) {
-  const [visible, setVisible] = useState(false)
-  return (
-    <div className={styles.field}>
-      <label htmlFor={id}>{label}:</label>
-      <div className={styles.inputWrap}>
-        <i className="bi bi-lock" aria-hidden="true" />
-        <input id={id} type={visible ? 'text' : 'password'} autoComplete="new-password" placeholder={placeholder} value={value} onChange={event => onChange(event.target.value)} minLength={minLength} required />
-        <button type="button" className={styles.visibility} aria-label={`${visible ? 'Hide' : 'Show'} ${label.toLowerCase()}`} aria-pressed={visible} onClick={() => setVisible(!visible)}>
-          <i className={`bi ${visible ? 'bi-eye-slash' : 'bi-eye'}`} aria-hidden="true" />
-        </button>
-      </div>
-    </div>
-  )
-}
 
 function SignupPage() {
   const navigate = useNavigate()
@@ -87,8 +63,8 @@ function SignupPage() {
                 <input id="signup-email" type="email" autoComplete="email" placeholder="youremail@email.com" value={email} onChange={event => setEmail(event.target.value)} required />
               </div>
             </div>
-            <PasswordField id="signup-password" label="Password" placeholder="Create a password" value={password} onChange={setPassword} minLength={8} />
-            <PasswordField id="signup-confirm-password" label="Confirm Password" placeholder="Confirm the password" value={confirmation} onChange={setConfirmation} />
+            <PasswordField id="signup-password" label="Password" placeholder="Create a password" value={password} onChange={setPassword} autoComplete="new-password" minLength={8} required />
+            <PasswordField id="signup-confirm-password" label="Confirm Password" placeholder="Confirm the password" value={confirmation} onChange={setConfirmation} autoComplete="new-password" required />
             <ErrorMessage message={error} />
             <Button type="submit" variant="primary" size="M" weight="regular" fullWidth disabled={isSubmitting}>
               {isSubmitting ? 'Creating Account…' : 'Create Account'}

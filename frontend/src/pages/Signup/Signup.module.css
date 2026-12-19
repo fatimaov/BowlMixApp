@@ -46,8 +46,7 @@
   outline-offset: 1px;
 }
 
-.inputWrap > i,
-.visibility {
+.inputWrap > i {
   flex-shrink: 0;
   font-size: 1.15rem;
   line-height: 1;
@@ -65,18 +64,6 @@
 
 .inputWrap input::placeholder {
   color: var(--color-text-muted);
-}
-
-.visibility {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 32px;
-  min-height: 32px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--color-text);
 }
 
 .login {

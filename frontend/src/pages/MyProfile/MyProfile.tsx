@@ -7,31 +7,11 @@ import ErrorMessage from '../../components/ErrorMessage'
 import AppHeader from '../../components/layout/AppHeader'
 import Modal from '../../components/Modal'
 import PageTitle from '../../components/PageTitle'
+import PasswordField from '../../components/PasswordField'
 import { useAuth } from '../../context/auth/useAuth'
 import profileAvatar from '../../assets/avatars/lilac-rice-bowl.webp'
 import type { UpdateCurrentUserPayload } from '../../types/auth'
 import styles from './MyProfile.module.css'
-
-function PasswordField({ id, label, value, onChange, autoComplete }: {
-  id: string
-  label: string
-  value: string
-  onChange: (value: string) => void
-  autoComplete: 'current-password' | 'new-password'
-}) {
-  const [visible, setVisible] = useState(false)
-  return (
-    <div className={styles.field}>
-      <label htmlFor={id}>{label}:</label>
-      <div className={styles.passwordInput}>
-        <input id={id} className="form-control" type={visible ? 'text' : 'password'} autoComplete={autoComplete} value={value} onChange={event => onChange(event.target.value)} />
-        <button type="button" aria-label={`${visible ? 'Hide' : 'Show'} ${label.toLowerCase()}`} aria-pressed={visible} onClick={() => setVisible(!visible)}>
-          <i className={`bi ${visible ? 'bi-eye' : 'bi-eye-slash'}`} aria-hidden="true" />
-        </button>
-      </div>
-    </div>
-  )
-}
 
 function MyProfilePage() {
   const { currentUser, updateCurrentUser, deleteCurrentUser } = useAuth()

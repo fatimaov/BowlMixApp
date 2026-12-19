@@ -199,7 +199,7 @@
 
   /* Logo sizes */
   --logo-vertical-tagline-height-mobile: 12.1875rem; /* 195px */
-  --logo-horizontal-height-mobile: 2.1875rem;        /* 35px */
+  --logo-horizontal-height-mobile: 1.5rem;        /* 35px */
   --logo-vertical-tagline-height-desktop: 14rem;      /* 224px - provisional */
   --logo-horizontal-height-desktop: 2rem;           /* 40px - provisional */
 }

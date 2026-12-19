@@ -11,10 +11,11 @@ import styles from './Login.module.css'
 
 function LoginPage() {
   const { login, isAuthenticated, isLoading, error } = useAuth()
-  const [email, setEmail] = useState('')
+  const location = useLocation()
+  const registeredEmail = (location.state as { registeredEmail?: string } | null)?.registeredEmail
+  const [email, setEmail] = useState(registeredEmail ?? '')
   const [password, setPassword] = useState('')
   const [submitted, setSubmitted] = useState(false)
-  const location = useLocation()
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -38,6 +39,7 @@ function LoginPage() {
       <AppHeader variant="public" />
       <main className={styles.content}>
         <PageTitle title="Log In" />
+        {registeredEmail && <p className={styles.registered} role="status">Account created. You can now log in.</p>}
         <ContentCard className={styles.card}>
           <form className={styles.form} onSubmit={handleSubmit}>
             <div className={styles.field}>

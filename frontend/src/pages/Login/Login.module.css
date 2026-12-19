@@ -12,6 +12,11 @@
   padding: var(--space-form-card-y) var(--space-form-card-x);
 }
 
+.registered {
+  margin-bottom: var(--space-md);
+  text-align: center;
+}
+
 .form,
 .field {
   display: grid;

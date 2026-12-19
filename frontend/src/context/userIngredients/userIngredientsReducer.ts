@@ -75,6 +75,8 @@ export function userIngredientsReducer(
   action: UserIngredientsAction,
 ): UserIngredientsState {
   switch (action.type) {
+    case "CLEAR_INGREDIENT_ERROR":
+      return { ...state, error: null };
     case "INGREDIENTS_LOADING":
       return {
         ...state,

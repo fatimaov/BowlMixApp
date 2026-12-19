@@ -41,6 +41,7 @@ export type UserIngredientsAction =
     }
   | { type: "CLEAR_SELECTOR_OPTIONS" }
   | { type: "MUTATION_START" }
+  | { type: "CLEAR_INGREDIENT_ERROR" }
   | { type: "CREATE_INGREDIENT_SUCCESS"; payload: IngredientManagement }
   | { type: "RENAME_INGREDIENT_SUCCESS"; payload: IngredientManagement }
   | {
@@ -52,19 +53,20 @@ export type UserIngredientsAction =
   | { type: "MUTATION_ERROR"; payload: string };
 
 export type UserIngredientsContextValue = UserIngredientsState & {
+  clearError: () => void;
   loadIngredients: () => Promise<void>;
   searchIngredients: (query: string) => Promise<void>;
   clearSearch: () => void;
   loadSelectorOptions: (categoryId: number, searchQuery?: string) => Promise<void>;
   clearSelectorOptions: () => void;
-  createIngredient: (payload: CreateIngredientPayload) => Promise<void>;
+  createIngredient: (payload: CreateIngredientPayload) => Promise<boolean>;
   renameIngredient: (
     ingredientId: number,
     payload: RenameIngredientPayload,
-  ) => Promise<void>;
+  ) => Promise<boolean>;
   updateAvailability: (
     ingredientId: number,
     payload: UpdateAvailabilityPayload,
-  ) => Promise<void>;
+  ) => Promise<boolean>;
   deleteIngredient: (ingredientId: number) => Promise<string | null>;
 };

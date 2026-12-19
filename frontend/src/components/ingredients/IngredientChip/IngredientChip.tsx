@@ -1,5 +1,6 @@
 import type { CSSProperties, HTMLAttributes } from 'react'
 
+import AvailabilitySwitch from '../../AvailabilitySwitch'
 import { useCategories } from '../../../context/categories/useCategories'
 import styles from './IngredientChip.module.css'
 
@@ -42,15 +43,8 @@ function IngredientChip({
           <span className={styles.label}>{ingredient.name}</span>
           <span className={styles.caption}>Unavailable</span>
         </span>
-        <input
-          className={styles.toggle}
-          type="checkbox"
-          role="switch"
-          aria-label={`Make ${ingredient.name} available`}
-          checked={false}
-          disabled={inactive || !onAvailabilityChange}
-          onChange={event => onAvailabilityChange?.(event.currentTarget.checked)}
-        />
+        <AvailabilitySwitch ariaLabel={`Make ${ingredient.name} available`} checked={false}
+          disabled={inactive || !onAvailabilityChange} onChange={value => onAvailabilityChange?.(value)} />
       </span>
     )
   }

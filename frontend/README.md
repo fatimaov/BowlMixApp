@@ -28,13 +28,17 @@ The frontend includes the landing page, public demo, authentication forms, saved
 - `Login` and `Signup`: authentication and account creation forms.
 - `SavedBowls`: browses, renames, and removes saved bowl snapshots.
 - `MyProfile`: updates profile details and password, and confirms account deactivation.
+- `MyIngredients`: searches, adds, edits, and deletes custom ingredients and manages availability.
 - `AppHeader`: public Go Back button and private burger menu with navigation and logout.
 - `Button`: styled actions and links.
 - `PasswordField`: shared password input with a visibility toggle.
+- `AvailabilitySwitch`: shared Bootstrap switch for ingredient availability.
 - `Logo`: responsive vertical and horizontal logos.
 - `ContentCard`: reusable content surface.
 - `PageTitle`: shared page heading and spacing.
 - `IngredientChip`: category-colored chips with read-only, selected, addable, and availability states.
+- `IngredientManagementItem`: displays ingredient details, availability, and permitted actions.
+- `SearchInput`: reusable ingredient search field.
 - `BowlFingerprint`: visual bowl composition using category shapes and ingredient patterns.
 - `BowlCard`: bowl name, fingerprint, and ingredient groups.
 - `BowlCardSkeleton`: loading placeholder for a bowl card.

@@ -1,1 +1,81 @@
-.page {}
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  background: var(--color-app-bg);
+  color: var(--color-text);
+}
+.page > header, .content > h1 { flex-shrink: 0; }
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0 var(--space-page-x-mobile) var(--space-lg);
+}
+.search {
+  flex-shrink: 0;
+  margin: 0 var(--space-md) var(--space-xl);
+}
+.list {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  align-content: start;
+  gap: var(--space-xs);
+  overflow-y: auto;
+}
+.footer { padding-top: var(--space-md); }
+.message { text-align: center; margin: var(--space-lg) 0; }
+.fields, .field { display: grid; }
+.fields { gap: var(--space-lg); }
+.field { gap: var(--space-xs); font-size: var(--text-label); }
+.field :global(.form-control), .field :global(.form-select) {
+  font-size: var(--text-input);
+  border-radius: var(--radius-button);
+}
+.field :global(.form-control:disabled), .field :global(.form-select:disabled) {
+  background-color: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
+}
+.categoryField { position: relative; }
+.categoryField :global(.form-select) { padding-left: 2rem; }
+.categoryDot {
+  position: absolute;
+  top: 50%;
+  left: var(--space-sm);
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--category-color);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.notice {
+  display: grid;
+  gap: var(--space-2xs);
+  padding: var(--space-sm);
+  border-radius: var(--radius-button);
+  background: var(--color-neutral);
+  text-align: center;
+  font-size: var(--text-helper);
+}
+.notice strong { font-size: var(--text-button-sm); }
+.deletePrompt {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-sm);
+  text-align: center;
+}
+.deletePrompt p { margin: 0; font-size: var(--text-input); }
+.deleteIcon {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--color-error-bg);
+  color: var(--color-primary);
+  font-size: 2rem;
+}

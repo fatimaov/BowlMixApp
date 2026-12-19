@@ -1,0 +1,36 @@
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-ingredient-card-x);
+  border-radius: var(--radius-ingredient-card);
+}
+.dot {
+  align-self: flex-start;
+  flex: 0 0 0.625rem;
+  height: 0.625rem;
+  margin-top: 0.3rem;
+  border-radius: 50%;
+  background: var(--category-color);
+}
+.name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--text-body);
+}
+.name strong, .name small { display: block; }
+.name small { color: var(--color-text-muted); font-size: var(--text-helper); }
+.action {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-size: var(--font-size-md);
+}
+.delete { color: var(--color-primary); }
+.action:disabled { opacity: 0.4; }

@@ -72,44 +72,12 @@
   color: var(--color-text-muted);
 }
 
-.toggle {
-  appearance: none;
-  flex-shrink: 0;
-  width: 44px;
-  height: 24px;
-  margin: 0;
-  padding: 2px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--color-neutral-strong);
-  cursor: pointer;
-}
-
-.toggle::before {
-  content: '';
-  display: block;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: var(--color-surface);
-}
-
-.toggle:checked {
-  background: var(--color-primary);
-}
-
-.toggle:checked::before {
-  transform: translateX(20px);
-}
-
-.action:focus-visible,
-.toggle:focus-visible {
+.action:focus-visible {
   outline: 2px solid var(--color-text);
   outline-offset: 2px;
 }
 
-.action:disabled,
-.toggle:disabled {
+.action:disabled {
   cursor: not-allowed;
   opacity: 0.6;
 }

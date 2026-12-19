@@ -112,6 +112,10 @@ export function UserIngredientsProvider({
     dispatch({ type: "CLEAR_SEARCH" });
   }, []);
 
+  const clearError = useCallback(() => {
+    dispatch({ type: "CLEAR_INGREDIENT_ERROR" });
+  }, []);
+
   const loadSelectorOptions = useCallback(
     async (categoryId: number, searchQuery = "") => {
       if (!token) {
@@ -158,7 +162,7 @@ export function UserIngredientsProvider({
     async (payload: CreateIngredientPayload) => {
       if (!token) {
         dispatch({ type: "MUTATION_ERROR", payload: "Authentication is required." });
-        return;
+        return false;
       }
 
       dispatch({ type: "MUTATION_START" });
@@ -166,6 +170,7 @@ export function UserIngredientsProvider({
       try {
         const ingredient = await createIngredientRequest(token, payload);
         dispatch({ type: "CREATE_INGREDIENT_SUCCESS", payload: ingredient });
+        return true;
       } catch (error) {
         dispatch({
           type: "MUTATION_ERROR",
@@ -174,6 +179,7 @@ export function UserIngredientsProvider({
               ? error.message
               : "Unable to create ingredient.",
         });
+        return false;
       }
     },
     [token],
@@ -183,7 +189,7 @@ export function UserIngredientsProvider({
     async (ingredientId: number, payload: RenameIngredientPayload) => {
       if (!token) {
         dispatch({ type: "MUTATION_ERROR", payload: "Authentication is required." });
-        return;
+        return false;
       }
 
       dispatch({ type: "MUTATION_START" });
@@ -195,6 +201,7 @@ export function UserIngredientsProvider({
           payload,
         );
         dispatch({ type: "RENAME_INGREDIENT_SUCCESS", payload: ingredient });
+        return true;
       } catch (error) {
         dispatch({
           type: "MUTATION_ERROR",
@@ -203,6 +210,7 @@ export function UserIngredientsProvider({
               ? error.message
               : "Unable to rename ingredient.",
         });
+        return false;
       }
     },
     [token],
@@ -212,7 +220,7 @@ export function UserIngredientsProvider({
     async (ingredientId: number, payload: UpdateAvailabilityPayload) => {
       if (!token) {
         dispatch({ type: "MUTATION_ERROR", payload: "Authentication is required." });
-        return;
+        return false;
       }
 
       dispatch({ type: "MUTATION_START" });
@@ -224,6 +232,7 @@ export function UserIngredientsProvider({
           payload,
         );
         dispatch({ type: "UPDATE_AVAILABILITY_SUCCESS", payload: availability });
+        return true;
       } catch (error) {
         dispatch({
           type: "MUTATION_ERROR",
@@ -232,6 +241,7 @@ export function UserIngredientsProvider({
               ? error.message
               : "Unable to update ingredient availability.",
         });
+        return false;
       }
     },
     [token],
@@ -276,6 +286,7 @@ export function UserIngredientsProvider({
       loadIngredients,
       searchIngredients,
       clearSearch,
+      clearError,
       loadSelectorOptions,
       clearSelectorOptions,
       createIngredient,
@@ -288,6 +299,7 @@ export function UserIngredientsProvider({
       loadIngredients,
       searchIngredients,
       clearSearch,
+      clearError,
       loadSelectorOptions,
       clearSelectorOptions,
       createIngredient,

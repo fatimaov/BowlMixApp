@@ -70,12 +70,16 @@
 }
 .deletePrompt p { margin: 0; font-size: var(--text-input); }
 .deleteIcon {
-  display: grid;
-  place-items: center;
-  width: 3.5rem;
-  height: 3.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.5rem;
+  height: 4.5rem;
   border-radius: 50%;
   background: var(--color-error-bg);
   color: var(--color-primary);
-  font-size: 2rem;
+  font-size: 2.8rem;
 }
+
+.deleteIcon i { display: block; width: 1em; height: 1em; line-height: 1; text-align: center; }
+.deleteIcon i::before { vertical-align: 0; }

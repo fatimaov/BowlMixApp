@@ -1,1 +1,17 @@
-/* Component-specific styles will be added later. */
+.tabs {
+  display: flex;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--color-surface);
+}
+.tabs :global(.nav-link) {
+  flex: 1;
+  border: 0;
+  border-radius: 999px;
+  color: var(--color-text-muted);
+  font-size: var(--text-button-sm);
+}
+.tabs :global(.nav-link.active) {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}

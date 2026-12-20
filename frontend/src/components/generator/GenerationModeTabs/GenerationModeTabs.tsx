@@ -1,15 +1,22 @@
-import type { ReactNode } from 'react'
-
 import styles from './GenerationModeTabs.module.css'
 
+export type GenerationMode = 'build' | 'generate'
 export type GenerationModeTabsProps = {
-  className?: string
-  children?: ReactNode
+  mode: GenerationMode
+  onChange: (mode: GenerationMode) => void
 }
 
-/* Future implementation: manage the selected build or generate mode and expose mode changes to the dashboard. */
-function GenerationModeTabs({ className, children }: GenerationModeTabsProps) {
-  return <div className={[styles.placeholder, className].filter(Boolean).join(' ')}>{children ?? 'GenerationModeTabs'}</div>
+function GenerationModeTabs({ mode, onChange }: GenerationModeTabsProps) {
+  return (
+    <div className={`nav nav-pills ${styles.tabs}`} aria-label="Generation mode">
+      {(['build', 'generate'] as const).map(value => (
+        <button key={value} type="button" className={`nav-link ${mode === value ? 'active' : ''}`}
+          aria-pressed={mode === value} onClick={() => onChange(value)}>
+          {value === 'build' ? 'Build Mode' : 'Generate Mode'}
+        </button>
+      ))}
+    </div>
+  )
 }
 
 export default GenerationModeTabs

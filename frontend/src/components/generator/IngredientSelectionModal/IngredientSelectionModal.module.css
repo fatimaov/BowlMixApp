@@ -1,1 +1,8 @@
-/* Component-specific styles will be added later. */
+.content { display: grid; gap: var(--space-md); }
+.rule { color: var(--color-primary); font-size: var(--text-button-sm); }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-xs); }
+.list { max-height: min(40vh, 22rem); overflow-y: auto; }
+.list h3 { margin: var(--space-xs) 0; color: var(--color-text-muted); font-size: var(--text-helper); }
+
+.title { display: inline-flex; align-items: center; gap: var(--space-xs); }
+.dot { width: 0.625rem; height: 0.625rem; flex-shrink: 0; border-radius: 50%; }

@@ -1,1 +1,28 @@
-/* Component-specific styles will be added later. */
+.form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-md) var(--space-page-x-mobile);
+  background: var(--color-surface);
+  scrollbar-width: thin;
+}
+.category { display: grid; gap: var(--space-xs); margin-bottom: var(--space-lg); }
+.heading, .actions, .chips { display: flex; align-items: center; gap: var(--space-xs); }
+.heading h2 { display: inline-flex; align-items: center; gap: var(--space-xs); font-size: var(--text-body); font-weight: var(--font-weight-bold); }
+.dot { width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--category-color); }
+.required, .optional, .attempts { font-size: var(--text-helper); }
+.required { color: var(--color-primary-active); }
+.optional, .attempts { color: var(--color-text-muted); }
+.optional { font-style: italic; }
+.actions > :first-child { flex: 1; }
+.actions > button { box-shadow: none; }
+.chips { flex-wrap: wrap; }
+.suggestions { display: grid; gap: var(--space-xs); }
+.suggestions small { font-size: var(--text-helper); }
+.footer { padding: var(--space-lg) var(--space-page-x-mobile); }

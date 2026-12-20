@@ -5,7 +5,7 @@ import styles from './Modal.module.css'
 
 export type ModalProps = {
   isOpen?: boolean
-  title?: string
+  title?: ReactNode
   children?: ReactNode
   onClose?: () => void
   onConfirm?: () => void

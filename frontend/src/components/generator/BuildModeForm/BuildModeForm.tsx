@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 
 import Button from '../../Button'
 import ErrorMessage from '../../ErrorMessage'
@@ -32,8 +32,23 @@ function BuildModeForm({ onBuild, onSelectionChange, isBuilding, buildMessage, b
   const [suggesting, setSuggesting] = useState<number | null>(null)
   const [suggestionError, setSuggestionError] = useState('')
   const [validation, setValidation] = useState('')
+  const [validationAttempt, setValidationAttempt] = useState(0)
+  const errorRef = useRef<HTMLDivElement>(null)
+  const scrollRef = useRef<HTMLDivElement>(null)
   const ordered = [...categories].filter(category => buildModeRules[category.slug])
     .sort((a, b) => a.sort_order - b.sort_order)
+
+  useEffect(() => {
+    if (isBuilding || (!validation && !buildError)) return
+    const element = errorRef.current
+    if (!element) return
+    element.focus({ preventScroll: true })
+    const scroll = scrollRef.current
+    if (scroll) {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      scroll.scrollTo({ top: scroll.scrollHeight, behavior: reducedMotion ? 'instant' : 'smooth' })
+    }
+  }, [validation, validationAttempt, buildError, isBuilding])
 
   function updateSelected(next: IngredientSelectorOption[]) {
     setSelected(next)
@@ -83,6 +98,7 @@ function BuildModeForm({ onBuild, onSelectionChange, isBuilding, buildMessage, b
     const missing = ordered.filter(category =>
       selected.filter(item => item.category.id === category.id).length < buildModeRules[category.slug].min)
     if (!ordered.length || missing.length) {
+      setValidationAttempt(value => value + 1)
       setValidation(missing.length ? 'Select the required ingredients for ' + missing.map(category => category.name).join(', ') + '.' : 'Categories are unavailable.')
       return
     }
@@ -92,7 +108,7 @@ function BuildModeForm({ onBuild, onSelectionChange, isBuilding, buildMessage, b
 
   return (
     <div className={styles.form}>
-      <div className={styles.scroll}>
+      <div className={styles.scroll} ref={scrollRef}>
         {isLoading && <p role="status">Loading categories…</p>}
         <ErrorMessage message={categoryError ?? undefined} />
         {categoryError && <Button variant="secondary" onClick={() => { void loadCategories() }}>Retry</Button>}
@@ -134,8 +150,11 @@ function BuildModeForm({ onBuild, onSelectionChange, isBuilding, buildMessage, b
             </section>
           )
         })}
-        <ErrorMessage message={suggestionError || validation || buildError} />
+        <ErrorMessage message={suggestionError} />
         {buildMessage && <p role="status">{buildMessage}</p>}
+        {(validation || buildError) && <div ref={errorRef} tabIndex={-1} className={styles.buildError}>
+          <ErrorMessage message={validation || buildError} />
+        </div>}
       </div>
       <div className={styles.footer}>
         <Button size="L" fullWidth disabled={isBuilding || isLoading || !!categoryError} onClick={submit}>

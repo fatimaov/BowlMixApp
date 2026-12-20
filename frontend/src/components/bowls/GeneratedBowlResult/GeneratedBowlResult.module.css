@@ -1,1 +1,4 @@
-/* Component-specific styles will be added when generated-result behavior is implemented. */
+.result { width: 100%; }
+.nameInput {
+  border-color: var(--color-border);
+}

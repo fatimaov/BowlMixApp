@@ -12,6 +12,7 @@ export type BowlCardProps = Omit<HTMLAttributes<HTMLElement>, 'children'> & {
   canEditName?: boolean
   name?: string
   onNameChange?: (name: string) => void
+  onEditName?: () => void
   canSave?: boolean
   onSave?: () => void
   isSaving?: boolean
@@ -21,7 +22,7 @@ export type BowlCardProps = Omit<HTMLAttributes<HTMLElement>, 'children'> & {
 
 function BowlCard({
   bowl, className, canEditName = false, name = bowl.name, onNameChange,
-  canSave = false, onSave, isSaving = false, isSaved = false, saveError, ...props
+  canSave = false, onSave, onEditName, isSaving = false, isSaved = false, saveError, ...props
 }: BowlCardProps) {
   const { getCategoryBySlug } = useCategories()
   const groups = (Object.entries(bowl.ingredients) as [keyof BowlIngredientsByCategory, BowlIngredient[]][])
@@ -50,7 +51,21 @@ function BowlCard({
           disabled={isSaved || isSaving || !onNameChange}
           onChange={event => onNameChange?.(event.currentTarget.value)}
         />
-      ) : <h2 className={styles.name}>{name}</h2>}
+      ) : (
+        <div className={styles.header}>
+          <div className={styles.title}>
+            <h2 className={styles.name}>{name}</h2>
+            {onEditName && <button type="button" className={styles.edit} onClick={onEditName}
+              disabled={isSaved || isSaving} aria-label="Edit bowl name">
+              <i className="bi bi-pencil" aria-hidden="true" />
+            </button>}
+          </div>
+          {onSave && <button type="button" className={styles.heart} onClick={onSave}
+            disabled={isSaving} aria-label={isSaved ? 'Remove bowl from saved bowls' : 'Save bowl'} aria-pressed={isSaved} aria-busy={isSaving}>
+            <i className={`bi ${isSaved ? 'bi-heart-fill' : 'bi-heart'}`} aria-hidden="true" />
+          </button>}
+        </div>
+      )}
 
       <div className={styles.fingerprint}>
         <BowlFingerprint ingredients={groups.flatMap(group => group.ingredients)} />

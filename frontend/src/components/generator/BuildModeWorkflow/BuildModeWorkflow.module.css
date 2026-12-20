@@ -1,3 +1,4 @@
 .workflow { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+.workflow[hidden] { display: none; }
 .info { padding: var(--space-sm) var(--space-page-x-mobile) var(--space-lg); }
 .info i { color: var(--color-primary); }

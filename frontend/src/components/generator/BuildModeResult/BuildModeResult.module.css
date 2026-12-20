@@ -1,1 +1,16 @@
-/* Component-specific styles will be added later. */
+.result {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-md) var(--space-page-x-mobile) var(--space-lg);
+  scrollbar-width: thin;
+}
+
+.card { margin-bottom: var(--space-lg); }
+
+.actions {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.editButton { color: var(--color-primary); }

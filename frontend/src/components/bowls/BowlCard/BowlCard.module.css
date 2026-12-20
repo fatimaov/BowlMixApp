@@ -93,3 +93,22 @@
 .error {
   margin-top: var(--space-xs);
 }
+
+.header, .title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.header { justify-content: space-between; flex-shrink: 0; }
+.title { min-width: 0; }
+.edit, .heart {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.edit { color: var(--color-text-muted); }
+.heart { color: var(--color-primary); font-size: 1.75rem; line-height: 1; }
+.edit:disabled, .heart:disabled { cursor: default; }

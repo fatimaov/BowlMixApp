@@ -26,3 +26,6 @@
 .suggestions { display: grid; gap: var(--space-xs); }
 .suggestions small { font-size: var(--text-helper); }
 .footer { padding: var(--space-lg) var(--space-page-x-mobile); }
+
+.buildError { margin-top: var(--space-md); }
+.buildError:focus { outline: none; }

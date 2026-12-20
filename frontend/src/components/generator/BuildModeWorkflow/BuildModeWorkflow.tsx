@@ -1,7 +1,4 @@
 import { useEffect, useState } from 'react'
-import { useBlocker } from 'react-router-dom'
-
-import Modal from '../../Modal'
 
 import InfoBox from '../../InfoBox'
 import BuildModeForm from '../BuildModeForm'
@@ -12,7 +9,7 @@ import type { Bowl } from '../../../types/bowl'
 import type { IngredientSelectorOption } from '../../../types/ingredient'
 import styles from './BuildModeWorkflow.module.css'
 
-function BuildModeWorkflow() {
+function BuildModeWorkflow({ onDirtyChange }: { onDirtyChange: (dirty: boolean) => void }) {
   const { token } = useAuth()
   const [isBuilding, setIsBuilding] = useState(false)
   const [bowl, setBowl] = useState<Bowl | null>(null)
@@ -20,17 +17,9 @@ function BuildModeWorkflow() {
   const [error, setError] = useState('')
   const [selected, setSelected] = useState<IngredientSelectorOption[]>([])
   const isEditingForm = selected.length > 0 && !isBuilding && !bowl
-  const blocker = useBlocker(isEditingForm)
-
   useEffect(() => {
-    if (!isEditingForm) return
-    function warnBeforeUnload(event: BeforeUnloadEvent) {
-      event.preventDefault()
-      event.returnValue = ''
-    }
-    window.addEventListener('beforeunload', warnBeforeUnload)
-    return () => window.removeEventListener('beforeunload', warnBeforeUnload)
-  }, [isEditingForm])
+    onDirtyChange(isEditingForm)
+  }, [isEditingForm, onDirtyChange])
 
   async function build(ids: number[]) {
     if (!token || isBuilding) return
@@ -66,14 +55,6 @@ function BuildModeWorkflow() {
           selected={selected} buildMessage="" buildError={error} onSelectionChange={items => { setSelected(items); setError('') }} />
       </div>
       {(isBuilding || bowl) && <BuildModeResult key={formKey} bowl={bowl} isLoading={isBuilding} onEdit={() => { setBowl(null); setError('') }} onStartNew={startNew} />}
-      <Modal isOpen={blocker.state === 'blocked'} title="Leave page"
-        onClose={() => { if (blocker.state === 'blocked') blocker.reset() }}
-        onConfirm={() => { if (blocker.state === 'blocked') blocker.proceed() }}>
-        <div className={styles.leavePrompt}>
-          <strong>Are you sure you want to leave the page?</strong>
-          <p>All changes will be lost.</p>
-        </div>
-      </Modal>
     </div>
   )
 }

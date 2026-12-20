@@ -379,6 +379,8 @@ The backend accepts user-selected ingredients by category, validates them, and r
 
 The backend applies and validates the submitted Generate Mode constraints for each generation request. For result counts, locks, exclusions, regeneration, and user flow, see [PRD: Generate Mode](PRD.md#generate-mode). The Public Demo's product behavior is described in the [PRD](PRD.md#public-demo).
 
+The dashboard warns before leaving either form with unsaved selections. Generate Mode keeps the previous results and their local name and save state if regeneration fails, and displays the error alongside those results.
+
 ### Constraint Rules
 
 The backend validates Generate Mode locks, exclusions, uniqueness, and category composition as defined in the [PRD](PRD.md#generate-mode).

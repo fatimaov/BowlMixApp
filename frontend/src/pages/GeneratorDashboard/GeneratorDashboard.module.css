@@ -9,3 +9,5 @@
 .tabs { padding: 0 var(--space-page-x-mobile); }
 .workflow:not([hidden]) { display: flex; flex: 1; min-height: 0; }
 .pending { padding: var(--space-lg); text-align: center; }
+.leavePrompt { text-align: center; padding: var(--space-sm) 0; }
+.leavePrompt p { margin: var(--space-xs) 0 0; }

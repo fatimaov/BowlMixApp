@@ -1,7 +1,10 @@
+import { useEffect, useRef } from 'react'
+
 import GeneratedBowlResult from '../../bowls/GeneratedBowlResult'
 import BowlCardSkeleton from '../../bowls/BowlCardSkeleton'
 import BowlCarousel from '../../bowls/BowlCarousel'
 import Button from '../../Button'
+import ErrorMessage from '../../ErrorMessage'
 import type { Bowl } from '../../../types/bowl'
 import styles from './GenerateModeResults.module.css'
 
@@ -9,17 +12,29 @@ export type GenerateModeResultsProps = {
   bowls: Bowl[]
   isLoading: boolean
   resultVersion: number
+  error: string
   onRegenerate: () => void
   onEdit: () => void
   onStartNew: () => void
 }
 
-function GenerateModeResults({ bowls, isLoading, resultVersion, onRegenerate, onEdit, onStartNew }: GenerateModeResultsProps) {
+function GenerateModeResults({ bowls, isLoading, resultVersion, error, onRegenerate, onEdit, onStartNew }: GenerateModeResultsProps) {
+  const resultRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!error) return
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    resultRef.current?.scrollTo({ top: 0, behavior: reducedMotion ? 'instant' : 'smooth' })
+  }, [error])
+
   return (
-    <div className={styles.result}>
+    <div className={styles.result} ref={resultRef}>
+      <ErrorMessage message={error} />
       <div aria-busy={isLoading}>
-        {isLoading ? <BowlCardSkeleton aria-label="Generating bowls" />
-          : <BowlCarousel key={resultVersion} bowls={bowls} renderCard={bowl => <GeneratedBowlResult bowl={bowl} />} />}
+        {isLoading && <BowlCardSkeleton aria-label="Generating bowls" />}
+        {!!bowls.length && <div hidden={isLoading}>
+          <BowlCarousel key={resultVersion} bowls={bowls} renderCard={bowl => <GeneratedBowlResult bowl={bowl} />} />
+        </div>}
       </div>
       <div className={styles.actions}>
         <Button size="L" fullWidth disabled={isLoading} onClick={onRegenerate}>Regenerate 3 Bowls</Button>

@@ -1,13 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 import ErrorMessage from '../../ErrorMessage'
 import Modal from '../../Modal'
 import SearchInput from '../../SearchInput'
 import IngredientChip from '../../ingredients/IngredientChip'
 import IngredientRow from '../../ingredients/IngredientRow'
-import { useAuth } from '../../../context/auth/useAuth'
 import { useUserIngredients } from '../../../context/userIngredients/useUserIngredients'
-import { getSelectorOptions } from '../../../services/userIngredientsService'
 import type { Category } from '../../../types/category'
 import type { IngredientSelectorOption } from '../../../types/ingredient'
 import styles from './IngredientSelectionModal.module.css'
@@ -23,33 +21,15 @@ export type IngredientSelectionModalProps = {
 }
 
 function IngredientSelectionModal({ category, selected, max, rule, onConfirm, onClose, onUnavailable }: IngredientSelectionModalProps) {
-  const { token } = useAuth()
-  const { updateAvailability, isMutating, error: mutationError, clearError } = useUserIngredients()
+  const { ingredients, isLoading, isMutating, error, loadIngredients, updateAvailability, clearError } = useUserIngredients()
   const [draft, setDraft] = useState(selected)
-  const [options, setOptions] = useState<IngredientSelectorOption[]>([])
   const [query, setQuery] = useState('')
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
-  const [retry, setRetry] = useState(0)
+  const [availabilityFailed, setAvailabilityFailed] = useState(false)
 
-  useEffect(() => {
-    let active = true
-    async function load() {
-      setLoading(true)
-      setError('')
-      try {
-        if (!token) throw new Error('Authentication is required.')
-        const ingredients = await getSelectorOptions(token, category.id)
-        if (active) setOptions(ingredients)
-      } catch (reason) {
-        if (active) setError(reason instanceof Error ? reason.message : 'Unable to load ingredients.')
-      } finally {
-        if (active) setLoading(false)
-      }
-    }
-    void load()
-    return () => { active = false }
-  }, [token, category.id, retry])
+  const options: IngredientSelectorOption[] = ingredients
+    .filter(item => item.category.id === category.id && item.is_active)
+    .map(item => ({ ...item, selectable: item.is_available && item.is_active }))
+    .sort((a, b) => a.name.localeCompare(b.name))
 
   function add(ingredient: IngredientSelectorOption) {
     if (!ingredient.selectable || draft.length >= max) return
@@ -58,9 +38,11 @@ function IngredientSelectionModal({ category, selected, max, rule, onConfirm, on
 
   async function changeAvailability(ingredient: IngredientSelectorOption, available: boolean) {
     clearError()
-    if (!await updateAvailability(ingredient.id, { is_available: available })) return
-    setOptions(current => current.map(item => item.id === ingredient.id
-      ? { ...item, is_available: available, selectable: available && item.is_active } : item))
+    setAvailabilityFailed(false)
+    if (!await updateAvailability(ingredient.id, { is_available: available })) {
+      setAvailabilityFailed(true)
+      return
+    }
     if (!available) {
       setDraft(current => current.filter(item => item.id !== ingredient.id))
       onUnavailable(ingredient.id)
@@ -75,7 +57,7 @@ function IngredientSelectionModal({ category, selected, max, rule, onConfirm, on
       <span className={styles.dot} style={{ backgroundColor: color }} aria-hidden="true" />
       {category.name} – Add Ingredients
     </span>} onClose={onClose}
-      onConfirm={() => onConfirm(draft)} isSubmitting={isMutating} confirmDisabled={loading}>
+      onConfirm={() => onConfirm(draft)} isSubmitting={isMutating} confirmDisabled={isLoading || (!!error && !ingredients.length)}>
       <div className={styles.content}>
         <p className={styles.rule}>{rule}</p>
         <SearchInput value={query} onChange={event => setQuery(event.target.value)} />
@@ -83,11 +65,11 @@ function IngredientSelectionModal({ category, selected, max, rule, onConfirm, on
           {draft.map(item => <IngredientChip key={item.id} ingredient={item} variant="selected"
             disabled={isMutating} onRemove={() => setDraft(current => current.filter(value => value.id !== item.id))} />)}
         </div>}
-        <ErrorMessage message={error || (mutationError ?? undefined)} />
-        {error && <button type="button" className="btn btn-link" onClick={() => setRetry(value => value + 1)}>Retry</button>}
+        <ErrorMessage message={availabilityFailed || !ingredients.length ? error ?? undefined : undefined} />
+        {error && !ingredients.length && <button type="button" className="btn btn-link" onClick={() => { void loadIngredients() }}>Retry</button>}
         <div className={styles.list}>
-          {loading && <p role="status">Loading ingredients…</p>}
-          {!loading && !error && !filtered.length && <p>No matching ingredients.</p>}
+          {isLoading && <p role="status">Loading ingredients…</p>}
+          {!isLoading && !error && !filtered.length && <p>No matching ingredients.</p>}
           {[true, false].map(available => {
             const rows = filtered.filter(item => item.is_available === available)
             if (!rows.length) return null

@@ -15,17 +15,17 @@ import styles from './BuildModeForm.module.css'
 
 export type BuildModeFormProps = {
   onBuild: (ids: number[]) => Promise<void>
-  onSelectionChange: () => void
+  selected: IngredientSelectorOption[]
+  onSelectionChange: (items: IngredientSelectorOption[]) => void
   isBuilding: boolean
   buildMessage: string
   buildError: string
 }
 
-function BuildModeForm({ onBuild, onSelectionChange, isBuilding, buildMessage, buildError }: BuildModeFormProps) {
+function BuildModeForm({ onBuild, selected, onSelectionChange, isBuilding, buildMessage, buildError }: BuildModeFormProps) {
   const { token } = useAuth()
   const { categories, isLoading, error: categoryError, loadCategories } = useCategories()
   const { ingredients } = useUserIngredients()
-  const [selected, setSelected] = useState<IngredientSelectorOption[]>([])
   const [openCategory, setOpenCategory] = useState<Category | null>(null)
   const [suggestions, setSuggestions] = useState<Record<number, number[]>>({})
   const [requests, setRequests] = useState<Record<number, number>>({})
@@ -50,20 +50,19 @@ function BuildModeForm({ onBuild, onSelectionChange, isBuilding, buildMessage, b
     }
   }, [validation, validationAttempt, buildError, isBuilding])
 
-  function updateSelected(next: IngredientSelectorOption[]) {
-    setSelected(next)
+  function commitSelection(next: IngredientSelectorOption[]) {
     setValidation('')
-    onSelectionChange()
+    onSelectionChange(next)
   }
 
   function confirmCategory(items: IngredientSelectorOption[]) {
     if (!openCategory) return
-    updateSelected([...selected.filter(item => item.category.id !== openCategory.id), ...items])
+    commitSelection([...selected.filter(item => item.category.id !== openCategory.id), ...items])
     setOpenCategory(null)
   }
 
   function remove(id: number) {
-    updateSelected(selected.filter(item => item.id !== id))
+    commitSelection(selected.filter(item => item.id !== id))
   }
 
   function addSuggestion(id: number) {
@@ -71,7 +70,7 @@ function BuildModeForm({ onBuild, onSelectionChange, isBuilding, buildMessage, b
     if (!item || selected.some(value => value.id === id)) return
     const rule = buildModeRules[item.category.slug]
     if (!rule || selected.filter(value => value.category.id === item.category.id).length >= rule.max) return
-    updateSelected([...selected, { ...item, selectable: true }])
+    commitSelection([...selected, { ...item, selectable: true }])
   }
 
   async function suggest(category: Category) {

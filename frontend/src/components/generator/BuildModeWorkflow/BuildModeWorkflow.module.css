@@ -2,3 +2,6 @@
 .workflow[hidden] { display: none; }
 .info { padding: var(--space-sm) var(--space-page-x-mobile) var(--space-lg); }
 .info i { color: var(--color-primary); }
+
+.leavePrompt { text-align: center; padding: var(--space-sm) 0; }
+.leavePrompt p { margin: var(--space-xs) 0 0; }

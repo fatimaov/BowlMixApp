@@ -23,7 +23,6 @@ const navigation = [
 function PrivateMenu() {
   const menuId = `app-menu-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   const closeRef = useRef<HTMLButtonElement>(null)
-  const { logout } = useAuth()
   const navigate = useNavigate()
 
   function closeMenu() {
@@ -32,8 +31,7 @@ function PrivateMenu() {
 
   function handleLogout() {
     closeMenu()
-    logout()
-    navigate('/', { replace: true })
+    navigate('/', { replace: true, state: { logoutRequested: true } })
   }
 
   return (

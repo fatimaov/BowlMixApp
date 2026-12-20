@@ -1,0 +1,35 @@
+.page {
+  min-height: 100vh;
+  background: var(--color-app-bg);
+  color: var(--color-text);
+}
+
+.content {
+  padding: 0 var(--space-page-x-mobile) var(--space-2xl);
+}
+
+.card {
+  display: grid;
+  gap: var(--space-xl);
+  line-height: 1.5;
+}
+
+.card h2 {
+  margin: 0 0 var(--space-xs);
+  font-size: var(--text-section-title);
+  font-weight: var(--font-weight-bold);
+}
+
+.card p {
+  margin: 0;
+}
+
+.card p + p {
+  margin-top: var(--space-sm);
+}
+
+.card a {
+  color: var(--color-primary-active);
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}

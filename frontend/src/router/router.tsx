@@ -1,5 +1,6 @@
 import { createBrowserRouter } from 'react-router-dom'
 import App from '../App'
+import AboutPage from '../pages/About'
 import GeneratorDashboardPage from '../pages/GeneratorDashboard'
 import LandingPage from '../pages/Landing'
 import LoginPage from '../pages/Login'
@@ -19,6 +20,10 @@ export const router = createBrowserRouter([
       {
         index: true,
         element: <LandingPage />,
+      },
+      {
+        path: 'about',
+        element: <AboutPage />,
       },
       {
         path: 'demo',

@@ -24,6 +24,7 @@ The frontend includes the landing page, public demo, authentication forms, saved
 
 - `App`: centered, mobile-first layout for all routes.
 - `Landing`: links to the demo, signup, and login.
+- `About`: explains the MVP, AI limitations, stored data, and contact options.
 - `PublicDemo`: generates bowls and displays read-only results, loading, and errors.
 - `Login` and `Signup`: authentication and account creation forms.
 - `SavedBowls`: browses, renames, and removes saved bowl snapshots.
@@ -96,6 +97,7 @@ The default local URL is `http://localhost:5173`.
 | Route | Purpose |
 | --- | --- |
 | `/` | Landing page |
+| `/about` | Public information about BowlMix |
 | `/demo` | Public demo |
 | `/login` | Login |
 | `/signup` | Sign up |

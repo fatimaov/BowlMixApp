@@ -18,12 +18,14 @@ const navigation = [
   { label: 'My Ingredients', to: '/app/my-ingredients', icon: 'bi-feather' },
   { label: 'Saved Bowls', to: '/app/saved-bowls', icon: 'bi-heart' },
   { label: 'Profile', to: '/app/profile', icon: 'bi-person' },
+  { label: 'About BowlMix', to: '/about', icon: 'bi-info-circle' },
 ]
 
 function PrivateMenu() {
   const menuId = `app-menu-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   const closeRef = useRef<HTMLButtonElement>(null)
   const navigate = useNavigate()
+  const { pathname } = useLocation()
 
   function closeMenu() {
     closeRef.current?.click()
@@ -70,6 +72,7 @@ function PrivateMenu() {
             <NavLink
               key={to}
               to={to}
+              state={to === '/about' ? { aboutFrom: pathname } : undefined}
               onClick={closeMenu}
               className={({ isActive }) => `${styles.navItem} ${isActive ? styles.active : ''}`}
             >
@@ -89,10 +92,14 @@ function PrivateMenu() {
 
 function AppHeader({ variant = 'public', className }: AppHeaderProps) {
   const navigate = useNavigate()
-  const { pathname } = useLocation()
+  const { pathname, state } = useLocation()
   const { isAuthenticated, isLoading } = useAuth()
 
   function goBack() {
+    if (pathname === '/about' && state?.aboutFrom && window.history.state?.idx) {
+      navigate(-1)
+      return
+    }
     if (isAuthenticated) {
       navigate('/app/generator-dashboard', { replace: true })
       return

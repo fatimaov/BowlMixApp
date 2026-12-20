@@ -2,6 +2,7 @@ import styles from './Landing.module.css'
 import { Link } from 'react-router-dom'
 import Button from '../../components/Button'
 import Logo from '../../components/Logo'
+import AboutLink from '../../components/AboutLink'
 
 function LandingPage() {
   return (
@@ -27,6 +28,7 @@ function LandingPage() {
           <li><span aria-hidden="true">🥗</span> Use your own ingredients</li>
           <li><span aria-hidden="true">🎲</span> Discover new combinations</li>
         </ul>
+        <AboutLink />
       </div>
     </main>
   )

@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 
 import Button from '../../components/Button'
+import AboutLink from '../../components/AboutLink'
 import ContentCard from '../../components/ContentCard'
 import ErrorMessage from '../../components/ErrorMessage'
 import AppHeader from '../../components/layout/AppHeader'
@@ -72,6 +73,7 @@ function SignupPage() {
           </form>
         </ContentCard>
         <p className={styles.login}>Already have an account? <Link to="/login">Log in</Link></p>
+        <AboutLink />
       </main>
     </div>
   )

@@ -170,6 +170,8 @@ Models should:
 - JWT-based auth for protected endpoints
 - hashed passwords via Werkzeug helpers
 - frontend stores token client-side and sends `Authorization: Bearer <token>`
+- protected requests load the current active account, rejecting tokens for deactivated or missing users
+- ingredient state is cleared when the frontend session changes, and responses from previous sessions are ignored
 
 Authenticated sessions should persist between visits until the user explicitly logs out or the JWT session expires.
 

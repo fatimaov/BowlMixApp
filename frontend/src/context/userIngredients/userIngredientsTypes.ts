@@ -22,6 +22,7 @@ export type UserIngredientsState = {
 };
 
 export type UserIngredientsAction =
+  | { type: "RESET" }
   | { type: "INGREDIENTS_LOADING" }
   | { type: "INGREDIENTS_SUCCESS"; payload: IngredientManagement[] }
   | { type: "SEARCH_START"; payload: string }

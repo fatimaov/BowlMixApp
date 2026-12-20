@@ -4,6 +4,7 @@ import {
   useEffect,
   useMemo,
   useReducer,
+  useRef,
   type ReactNode,
 } from "react";
 import { useAuth } from "../auth/useAuth";
@@ -16,7 +17,7 @@ import type {
   RenameIngredientPayload,
   UpdateAvailabilityPayload,
 } from "../../types/ingredient";
-import type { UserIngredientsContextValue } from "./userIngredientsTypes";
+import type { UserIngredientsAction, UserIngredientsContextValue, UserIngredientsState } from "./userIngredientsTypes";
 import {
   createIngredient as createIngredientRequest,
   deleteIngredient as deleteIngredientRequest,
@@ -35,18 +36,32 @@ type UserIngredientsProviderProps = {
   children: ReactNode;
 };
 
+type SessionState = { token: string | null; state: UserIngredientsState };
+type SessionAction = { token: string | null; action: UserIngredientsAction };
+
+function sessionReducer(store: SessionState, { token, action }: SessionAction): SessionState {
+  const state = store.token === token ? store.state : initialUserIngredientsState;
+  return { token, state: userIngredientsReducer(state, action) };
+}
+
 export function UserIngredientsProvider({
   children,
 }: UserIngredientsProviderProps) {
-  const [state, dispatch] = useReducer(
-    userIngredientsReducer,
-    initialUserIngredientsState,
-  );
   const {
     token,
     isAuthenticated,
     isLoading: isAuthLoading,
   } = useAuth();
+  const currentToken = useRef(token);
+  currentToken.current = token;
+  const [store, dispatchSession] = useReducer(sessionReducer, {
+    token: null, state: initialUserIngredientsState,
+  });
+  // Hide the previous session immediately, even before the loading effect runs.
+  const state = store.token === token ? store.state : initialUserIngredientsState;
+  const dispatch = useCallback((action: UserIngredientsAction) => {
+    if (currentToken.current === token) dispatchSession({ token, action });
+  }, [token]);
 
   const loadIngredients = useCallback(async () => {
     if (!token) {
@@ -71,7 +86,7 @@ export function UserIngredientsProvider({
             : "Unable to load ingredients.",
       });
     }
-  }, [token]);
+  }, [token, dispatch]);
 
   const searchIngredients = useCallback(
     async (query: string) => {
@@ -105,16 +120,16 @@ export function UserIngredientsProvider({
         });
       }
     },
-    [token],
+    [token, dispatch],
   );
 
   const clearSearch = useCallback(() => {
     dispatch({ type: "CLEAR_SEARCH" });
-  }, []);
+  }, [dispatch]);
 
   const clearError = useCallback(() => {
     dispatch({ type: "CLEAR_INGREDIENT_ERROR" });
-  }, []);
+  }, [dispatch]);
 
   const loadSelectorOptions = useCallback(
     async (categoryId: number, searchQuery = "") => {
@@ -151,12 +166,12 @@ export function UserIngredientsProvider({
         });
       }
     },
-    [token],
+    [token, dispatch],
   );
 
   const clearSelectorOptions = useCallback(() => {
     dispatch({ type: "CLEAR_SELECTOR_OPTIONS" });
-  }, []);
+  }, [dispatch]);
 
   const createIngredient = useCallback(
     async (payload: CreateIngredientPayload) => {
@@ -182,7 +197,7 @@ export function UserIngredientsProvider({
         return false;
       }
     },
-    [token],
+    [token, dispatch],
   );
 
   const renameIngredient = useCallback(
@@ -213,7 +228,7 @@ export function UserIngredientsProvider({
         return false;
       }
     },
-    [token],
+    [token, dispatch],
   );
 
   const updateAvailability = useCallback(
@@ -244,7 +259,7 @@ export function UserIngredientsProvider({
         return false;
       }
     },
-    [token],
+    [token, dispatch],
   );
 
   const deleteIngredient = useCallback(
@@ -271,14 +286,16 @@ export function UserIngredientsProvider({
         return null;
       }
     },
-    [token],
+    [token, dispatch],
   );
 
   useEffect(() => {
     if (!isAuthLoading && isAuthenticated && token) {
       void loadIngredients();
+    } else if (!isAuthLoading && !token) {
+      dispatch({ type: "RESET" });
     }
-  }, [isAuthLoading, isAuthenticated, token, loadIngredients]);
+  }, [isAuthLoading, isAuthenticated, token, loadIngredients, dispatch]);
 
   const value = useMemo<UserIngredientsContextValue>(
     () => ({

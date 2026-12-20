@@ -2,9 +2,7 @@
 
 ## Purpose
 
-Summarize the BowlMix backend scenarios validated in Postman without splitting the record across separate happy-flow and edge-case documents.
-
-This file captures the documented Postman coverage only. Additional smoke tests and ad hoc manual checks were also performed during development, but they are not exhaustively itemized here.
+This summary records the BowlMix backend scenarios tested in Postman, including the main flow and selected edge cases. Additional manual checks were performed during development and are summarized below.
 
 ## Test Environment
 

@@ -93,7 +93,6 @@ bowlmix/
 │   ├── src/              # components, context, pages, services, and types
 │   ├── package.json
 │   └── vite.config.ts
-├── public-docs/
 ├── README.md
 └── LICENSE
 ```

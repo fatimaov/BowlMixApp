@@ -17,7 +17,6 @@ It should not become:
 - a calorie tracker
 - a nutrition coaching product
 - a rigid recipe platform
-- a productivity-heavy meal planner
 - a heavy inventory or pantry-management platform
 - a productivity-heavy meal planner
 
@@ -65,7 +64,7 @@ Common motivations:
 - ingredient availability management
 - Build Mode bowl creation
 - Generate Mode bowl generation
-- three-suggestion result sets in Gnerate Mode
+- three-suggestion result sets in Generate Mode
 - saved bowls
 - lightweight playful AI-generated bowl names
 - Build Mode AI pairing suggestions
@@ -106,7 +105,7 @@ set constraints -> generate 3 suggestions -> optionally edit generated names -> 
 - generates bowl suggestions using predefined ingredients
 - regenerates suggestions to understand the exploration loop
 - quickly understands the generation and remix concept
-- optionally signs up to unlock': personalized ingredients, saved bowls, ingredient availability, full Build and Generate Mode functionality.
+- can sign up to use personalized ingredients, save bowls, manage availability, and access both generation modes.
 
 ### Returning User
 
@@ -173,7 +172,7 @@ Build Mode behavior:
 - AI suggestions use current bowl selections as context when available
 - if no ingredients are selected yet, AI suggestions use the user's available ingredient pool
 - AI suggestions never auto-add ingredients
-- generated bowl include playful AI-generated bowl name
+- the generated bowl includes a playful AI-generated name
 - users may edit AI-generated bowl name before saving
 - does not use locks
 - does not use exclusions

@@ -3,6 +3,8 @@ from flask_jwt_extended import create_access_token, get_jwt_identity, jwt_requir
 from app.config import limiter
 
 from app.services.auth_service import (
+    DEMO_ACCOUNT_EMAIL,
+    DEMO_ACCOUNT_MESSAGE,
     change_user_password,
     get_user_by_id,
     login_user,
@@ -140,6 +142,9 @@ def update_current_user_route():
         return error_response
 
     current_user_id = get_jwt_identity()
+    user = get_user_by_id(current_user_id)
+    if user is not None and user.email == DEMO_ACCOUNT_EMAIL:
+        return json_error("DEMO_ACCOUNT_PROTECTED", DEMO_ACCOUNT_MESSAGE, 403)
 
     if request_payload.get("is_active") is False:
         if len(request_payload) != 1:

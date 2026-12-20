@@ -7,6 +7,7 @@ os.environ.setdefault("DATABASE_URL", "postgresql://test:test@localhost/test")
 from flask_jwt_extended import create_access_token
 
 from app import create_app
+from app.commands.demo import seed_demo_bowls
 from app.config import Config, db
 from app.models import Ingredient, IngredientCategory, User
 
@@ -85,6 +86,22 @@ class GeneratorFlowTests(unittest.TestCase):
         self.assertEqual(conflict.status_code, 400)
         too_many = self.post("/api/bowls/generate", {"locked_ingredient_ids": list(self.ids.values())[:4]})
         self.assertEqual(too_many.status_code, 400)
+
+    def test_demo_seed_generates_three_saved_bowls_once(self):
+        from app.services.saved_bowl_service import get_saved_bowls
+
+        demo = User(username="BowlMixDemo", email="demo@email.com", password_hash="unused")
+        db.session.add(demo)
+        db.session.commit()
+        self.assertEqual(seed_demo_bowls(), 3)
+        bowls = get_saved_bowls(demo.id)
+        self.assertEqual(len(bowls), 3)
+        self.assertTrue(all(bowl["ingredients"] for bowl in bowls))
+        with self.assertRaises(ValueError):
+            seed_demo_bowls()
+        result = self.app.test_cli_runner().invoke(args=["seed-demo-bowls"])
+        self.assertNotEqual(result.exit_code, 0)
+        self.assertIn("Demo bowls already exist", result.output)
 
     def test_required_category_cannot_be_excluded(self):
         response = self.post("/api/bowls/generate", {"excluded_ingredient_ids": [self.ids["bases"]]})

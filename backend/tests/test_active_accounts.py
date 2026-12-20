@@ -61,6 +61,33 @@ class ActiveAccountTests(unittest.TestCase):
         response = self.client.get("/api/auth/me", headers=self.headers(token))
         self.assertEqual(response.status_code, 401)
 
+    def test_demo_profile_cannot_be_changed_or_deactivated(self):
+        demo = User(username="BowlMixDemo", email="demo@email.com", password_hash="unused")
+        db.session.add(demo)
+        db.session.commit()
+        token = create_access_token(identity=str(demo.id))
+
+        for payload in (
+            {"email": "other@example.com"},
+            {"username": "changed"},
+            {"current_password": "old", "new_password": "new-password"},
+            {"is_active": False},
+        ):
+            with self.subTest(payload=payload):
+                response = self.client.patch("/api/auth/me", json=payload, headers=self.headers(token))
+                self.assertEqual(response.status_code, 403)
+                self.assertEqual(response.json["error"]["code"], "DEMO_ACCOUNT_PROTECTED")
+
+        db.session.refresh(demo)
+        self.assertEqual(demo.email, "demo@email.com")
+        self.assertTrue(demo.is_active)
+
+    def test_other_accounts_cannot_take_demo_email(self):
+        response = self.client.patch(
+            "/api/auth/me", json={"email": "DEMO@email.com"}, headers=self.headers()
+        )
+        self.assertEqual(response.status_code, 400)
+
 
 if __name__ == "__main__":
     unittest.main()

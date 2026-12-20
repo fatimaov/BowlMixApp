@@ -9,6 +9,15 @@ BowlMix is a full-stack web app for quick bowl meal inspiration. Users can build
 
 The backend runs on Render's free tier, so its first request may take 30–60 seconds.
 
+## Demo Account
+
+To explore the private app without registering, [log in](https://bowlmix-app.vercel.app/login) with the shared demo account.
+
+- Email: `demo@email.com`
+- Password: `12345678`
+
+Visitors share ingredients and saved bowls on this account. The weekly reset restores three custom ingredients per category and replaces saved bowls with three new suggestions. Profile changes are restricted. Please avoid adding personal information.
+
 ## MVP Summary
 
 The MVP centers on a lightweight bowl generation experience with two main flows:

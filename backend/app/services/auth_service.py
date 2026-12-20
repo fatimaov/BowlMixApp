@@ -10,6 +10,13 @@ from app.models import User
 MIN_USERNAME_LENGTH = 3
 MIN_PASSWORD_LENGTH = 8
 INVALID_CREDENTIALS_MESSAGE = "Invalid email or password."
+DEMO_ACCOUNT_EMAIL = "demo@email.com"
+DEMO_ACCOUNT_MESSAGE = "The shared demo account's profile cannot be changed or deactivated."
+
+
+def protect_demo_account(user):
+    if user.email == DEMO_ACCOUNT_EMAIL:
+        raise ValueError(DEMO_ACCOUNT_MESSAGE)
 
 
 def get_user_by_id(user_id):
@@ -56,6 +63,9 @@ def validate_registration_data(data):
 
 def register_user(data):
     cleaned_data = validate_registration_data(data)
+
+    if cleaned_data["email"] == DEMO_ACCOUNT_EMAIL:
+        raise ValueError("Unable to create account with the provided credentials.")
 
     if get_user_by_email(cleaned_data["email"]) is not None:
         raise ValueError("Unable to create account with the provided credentials.")
@@ -123,6 +133,8 @@ def update_user_profile(user_id, data):
     if user is None:
         raise ValueError("User not found.")
 
+    protect_demo_account(user)
+
     data = data or {}
     cleaned_updates = {}
 
@@ -133,6 +145,8 @@ def update_user_profile(user_id, data):
 
     if "email" in data:
         cleaned_updates["email"] = validate_and_normalize_email(data.get("email"))
+        if cleaned_updates["email"] == DEMO_ACCOUNT_EMAIL:
+            raise ValueError("Unable to use the provided email.")
 
     if "email" in cleaned_updates and cleaned_updates["email"] != user.email:
         existing_user = get_user_by_email(cleaned_updates["email"])
@@ -156,6 +170,8 @@ def change_user_password(user_id, data):
     if user is None:
         raise ValueError("User not found.")
 
+    protect_demo_account(user)
+
     data = data or {}
     current_password = data.get("current_password")
     new_password = data.get("new_password")
@@ -178,6 +194,8 @@ def soft_delete_user(user_id):
     user = get_user_by_id(user_id)
     if user is None:
         raise ValueError("User not found.")
+
+    protect_demo_account(user)
 
     user.is_active = False
     user.deleted_at = datetime.now(timezone.utc)

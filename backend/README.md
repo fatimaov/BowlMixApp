@@ -226,6 +226,14 @@ The tests use an isolated in-memory database and cover account deactivation, aut
 - Saved bowl create requests are validated server-side before snapshot creation. Submitted ingredient IDs must belong to valid available ingredients for the current user and must satisfy the shared category min/max rules.
 - Default ingredients are stored once in `ingredients` and are treated as available for every user unless a user-specific override exists. `user_ingredients` stores only per-user availability overrides and custom-ingredient availability.
 
+## Shared Demo Account
+
+The shared account's profile, password and deactivation are protected by the backend. Visitors can still manage its ingredients and saved bowls.
+
+The `Reset Demo Account` GitHub Actions workflow runs Mondays at 06:00 UTC and can also be started manually. It uses the `SUPABASE_DATABASE_URL` repository secret. The reset removes the demo account's saved bowls and availability overrides, deactivates other custom ingredients, and restores three available custom ingredients per category. It then generates and saves three bowls using the same services as Generate Mode, with mock naming to avoid external AI calls. Edit `backend/scripts/reset_demo_account.sql` to change the ingredient selection. The SQL checks the expected account identity before making changes.
+
+Deploy the backend protection and merge the workflow into the default branch for the scheduled reset to take effect.
+
 ## Supabase Keep-Alive
 
 Supabase Free Tier projects may pause after inactivity. The GitHub Actions workflow keeps the production database active by inserting a timestamped row into the dedicated `keep_alive_logs` table. This runs directly against Supabase, so it does not wake the Render backend, create fake users, or pollute BowlMix product tables.

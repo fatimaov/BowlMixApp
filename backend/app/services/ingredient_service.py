@@ -358,6 +358,8 @@ def get_inactive_custom_ingredient_for_user_by_name(user_id, category_id, name):
             func.lower(Ingredient.name) == name.lower(),
         )
         .options(joinedload(Ingredient.category))
+        .order_by(Ingredient.id.desc())
+        .limit(1)
     )
     return db.session.execute(statement).scalar_one_or_none()
 

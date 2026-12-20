@@ -6,7 +6,7 @@ The frontend app is available at [https://bowlmix-app.vercel.app/](https://bowlm
 
 ## Current Project Status
 
-The frontend includes the landing page, public demo, authentication forms, saved bowls, profile management, and My Ingredients. Shared UI and API services support these flows. The generator dashboard includes the Build Mode form. Generate Mode and result views are still being built.
+The frontend includes the landing page, public demo, authentication forms, saved bowls, profile management, and My Ingredients. The generator dashboard supports Build Mode and Generate Mode, including loading, results, editing, and error recovery. Shared UI and API services support these flows.
 
 ## Features
 
@@ -31,6 +31,10 @@ The frontend includes the landing page, public demo, authentication forms, saved
 - `MyIngredients`: searches, adds, edits, and deletes custom ingredients and manages availability.
 - `GeneratorDashboard`: switches between generation modes.
 - `BuildModeForm`: selects ingredients within category limits and requests pairing suggestions.
+- `BuildModeResult`: displays the built bowl with edit and start-new actions.
+- `GenerateModeForm`: manages locked and excluded ingredients within the documented limits.
+- `GenerateModeResults`: displays three bowls with regeneration, edit-constraints, and start-new actions.
+- `GeneratedBowlResult`: supports renaming and saving or removing generated bowls.
 - `IngredientSelectionModal`: searches a category and confirms selections or updates availability.
 - `AppHeader`: Go Back sends signed-in users to the dashboard and logged-out users from Login to Home. Other public pages use browser history with a Home fallback. The private burger menu provides navigation and logout.
 - `Button`: styled actions and links.
@@ -133,4 +137,4 @@ npx tsc --noEmit -p tsconfig.app.json
 
 - TypeScript validation passes with `npx tsc --noEmit -p tsconfig.app.json`.
 - Lint passes with Fast Refresh warnings in the context files.
-- Generate Mode and the generator result views remain under implementation.
+- Browser smoke checks covered the public demo, both generator modes, navigation warnings, and private page dialogs.

@@ -189,6 +189,14 @@ generate_public_demo_bowls()
 
 ## Testing
 
+Run the automated tests from `backend/`.
+
+```bash
+pipenv run python -m unittest discover -s tests -v
+```
+
+The tests use an isolated in-memory database and cover account deactivation, authentication, profile updates, ingredient management, generation constraints, pairing fallback, and saved bowl snapshots.
+
 - Postman happy-flow verification passed successfully on August 3, 2026.
 - Postman edge-case verification passed successfully for the documented scenarios on August 3, 2026.
 - Rate-limit verification confirmed global and endpoint-specific `429` responses for anonymous and authenticated requests.

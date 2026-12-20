@@ -2,6 +2,13 @@
 
 BowlMix is a full-stack web app for quick bowl meal inspiration. Users can build a bowl manually or generate bowl ideas from available ingredients, then save favorites for later.
 
+## Live App
+
+- [BowlMix Frontend](https://bowlmix-app.vercel.app/)
+- [BowlMix Backend](https://bowlmix-app.onrender.com/)
+
+The backend runs on Render's free tier, so its first request may take 30–60 seconds.
+
 ## MVP Summary
 
 The MVP centers on a lightweight bowl generation experience with two main flows:
@@ -13,21 +20,19 @@ It also includes user accounts, ingredient availability management, saved bowls,
 
 ## Main Features
 
-- User registration and login
-- Personalized ingredients
-- Ingredient availability tracking
-- Manual bowl building
-- Build Mode AI pairing suggestions with safe fallback results
-- Automatic bowl generation
-- Saved bowls
-- Public demo access
+- Registration, login, logout, and profile management
+- Custom ingredients and per-user availability
+- Build Mode with optional AI pairing suggestions and fallback results
+- Generate Mode with ingredient locks, exclusions, and three-bowl results
+- Bowl fingerprints, editable result names, and saved bowl snapshots
+- Public demo with generation and regeneration
 
 ## Tech Stack
 
 - Frontend: React, Vite, TypeScript, Bootstrap
 - Backend: Python, Flask, Flask-JWT-Extended, Flask-SQLAlchemy
 - Database: PostgreSQL
-- AI: Gemini or local LM Studio through a backend-only provider layer
+- AI: Gemini, local LM Studio, or mock fallback through a backend-only provider layer
 
 ## Architecture Summary
 
@@ -41,7 +46,15 @@ The frontend communicates with the backend through REST APIs, and the backend ow
 
 ## Current Project Status
 
-BowlMix is under active development. The core backend is complete, and the remaining work is frontend integration.
+The core MVP flows are implemented across the frontend and backend. Both generation modes, account and ingredient management, saved bowls, and the public demo are connected to the API.
+
+Automated backend tests cover core flows, and frontend type-checking, linting, and production builds are available.
+
+## Project Setup
+
+- [Frontend README](frontend/README.md) covers setup, routes, and frontend checks.
+- [Backend README](backend/README.md) covers configuration, database setup, API docs, and tests.
+- [Architecture](docs/architecture.md) describes the system design and API behavior.
 
 ## License
 

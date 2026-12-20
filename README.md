@@ -18,6 +18,11 @@ To explore the private app without registering, [log in](https://bowlmix-app.ver
 
 Visitors share ingredients and saved bowls on this account. The weekly reset restores three custom ingredients per category and replaces saved bowls with three new suggestions. Profile changes are restricted. Please avoid adding personal information.
 
+
+<a href="https://bowlmix-app.vercel.app/">
+  <img src="assets/bowlmix-demo.gif" alt="BowlMix walkthrough" width="800">
+</a>
+
 ## MVP Summary
 
 The MVP centers on a lightweight bowl generation experience with two main flows:

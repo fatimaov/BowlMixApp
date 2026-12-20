@@ -1,1 +1,3 @@
-/* Component-specific styles will be added later. */
+.result { width: 100%; min-width: 0; flex: 1; min-height: 0; overflow-y: auto; padding: var(--space-md) var(--space-page-x-mobile) var(--space-lg); scrollbar-width: thin; }
+.actions { display: grid; gap: var(--space-sm); margin-top: var(--space-lg); }
+.edit { color: var(--color-primary); }

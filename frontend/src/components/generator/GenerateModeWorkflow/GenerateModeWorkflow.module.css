@@ -1,1 +1,1 @@
-/* Component-specific styles will be added later. */
+.workflow { width: 100%; min-width: 0; display: flex; flex: 1; flex-direction: column; min-height: 0; }

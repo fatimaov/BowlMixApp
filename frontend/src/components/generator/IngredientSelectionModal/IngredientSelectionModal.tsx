@@ -12,6 +12,8 @@ import styles from './IngredientSelectionModal.module.css'
 
 export type IngredientSelectionModalProps = {
   category: Category
+  mode?: 'select' | 'lock' | 'exclude'
+  disabledIds?: number[]
   selected: IngredientSelectorOption[]
   max: number
   rule: string
@@ -20,7 +22,7 @@ export type IngredientSelectionModalProps = {
   onUnavailable: (id: number) => void
 }
 
-function IngredientSelectionModal({ category, selected, max, rule, onConfirm, onClose, onUnavailable }: IngredientSelectionModalProps) {
+function IngredientSelectionModal({ category, selected, max, rule, onConfirm, onClose, onUnavailable, mode = 'select', disabledIds = [] }: IngredientSelectionModalProps) {
   const { ingredients, isLoading, isMutating, error, loadIngredients, updateAvailability, clearError } = useUserIngredients()
   const [draft, setDraft] = useState(selected)
   const [query, setQuery] = useState('')
@@ -28,7 +30,7 @@ function IngredientSelectionModal({ category, selected, max, rule, onConfirm, on
 
   const options: IngredientSelectorOption[] = ingredients
     .filter(item => item.category.id === category.id && item.is_active)
-    .map(item => ({ ...item, selectable: item.is_available && item.is_active }))
+    .map(item => ({ ...item, selectable: item.is_available && item.is_active && !disabledIds.includes(item.id) }))
     .sort((a, b) => a.name.localeCompare(b.name))
 
   function add(ingredient: IngredientSelectorOption) {
@@ -55,7 +57,8 @@ function IngredientSelectionModal({ category, selected, max, rule, onConfirm, on
   return (
     <Modal isOpen title={<span className={styles.title}>
       <span className={styles.dot} style={{ backgroundColor: color }} aria-hidden="true" />
-      {category.name} – Add Ingredients
+      {category.name} – {mode === 'lock' ? 'Lock ingredients' : mode === 'exclude' ? 'Exclude ingredients' : 'Add Ingredients'}
+      {mode !== 'select' && <i className={mode === 'lock' ? 'bi bi-lock' : 'bi bi-dash-circle'} aria-hidden="true" />}
     </span>} onClose={onClose}
       onConfirm={() => onConfirm(draft)} isSubmitting={isMutating} confirmDisabled={isLoading || (!!error && !ingredients.length)}>
       <div className={styles.content}>

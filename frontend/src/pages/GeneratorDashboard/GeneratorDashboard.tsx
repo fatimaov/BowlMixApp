@@ -14,7 +14,7 @@ function GeneratorDashboardPage() {
       <main className={styles.main}>
         <div className={styles.tabs}><GenerationModeTabs mode={mode} onChange={setMode} /></div>
         <div className={styles.workflow} hidden={mode !== 'build'}><BuildModeWorkflow /></div>
-        {mode === 'generate' && <GenerateModeWorkflow><p className={styles.pending}>Generate Mode is coming soon.</p></GenerateModeWorkflow>}
+        <div className={styles.workflow} hidden={mode !== 'generate'}><GenerateModeWorkflow /></div>
       </main>
     </div>
   )

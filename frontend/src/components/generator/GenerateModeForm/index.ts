@@ -1,2 +1,2 @@
 export { default } from './GenerateModeForm'
-export type { GenerateModeFormProps } from './GenerateModeForm'
+export type { GenerateModeFormProps, GenerateConstraints } from './GenerateModeForm'

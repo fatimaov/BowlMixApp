@@ -5,7 +5,7 @@
   height: 100dvh;
   background: var(--color-app-bg);
 }
-.main { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+.main { min-width: 0; display: flex; flex: 1; flex-direction: column; min-height: 0; }
 .tabs { padding: 0 var(--space-page-x-mobile); }
 .workflow:not([hidden]) { display: flex; flex: 1; min-height: 0; }
 .pending { padding: var(--space-lg); text-align: center; }

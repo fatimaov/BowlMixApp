@@ -342,9 +342,4 @@ See [architecture.md](architecture.md) for:
 - API structure
 - generation system internals
 
-See [ui-system.md](ui-system.md) for:
-- visual system rules
-- component hierarchy
-- composition fingerprint behavior
-- interaction patterns
-- frontend UI consistency
+See [ui-system.md](ui-system.md) for shared visual and interaction guidance, including mobile-first layout, reusable UI components, bowl fingerprints, ingredient chips, and accessibility. Screen-specific designs belong in Figma.

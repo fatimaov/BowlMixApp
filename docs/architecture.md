@@ -101,6 +101,8 @@ bowlmix/
 
 BowlMix uses Bootstrap plus CSS Modules. Components and pages use TypeScript (`.tsx`) with scoped `.module.css` files. Global CSS contains design tokens, resets, typography, and app-wide styles.
 
+See the [UI System](ui-system.md) for shared layout, component usage, and interaction conventions. Figma provides screen-specific references.
+
 ## 5. Frontend Architecture
 
 ### State Strategy
@@ -565,9 +567,4 @@ See `PRD.md` for:
 - user-facing behavior
 - UX principles
 
-See `ui-system.md` for:
-- frontend visual system
-- composition fingerprint rendering rules
-- BowlCard structure
-- category color and shape systems
-- ingredient chip behavior
+See [ui-system.md](ui-system.md) for shared visual tokens and layout conventions, reusable component usage, bowl card and fingerprint behavior, ingredient chip states, and accessibility guidance.

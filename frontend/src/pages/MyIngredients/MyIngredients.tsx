@@ -121,8 +121,7 @@ function MyIngredientsPage() {
       </main>
 
       <Modal isOpen={adding || editing} title={adding ? 'Add Ingredient' : 'Edit Ingredient'}
-        onClose={closeDialog} onConfirm={() => { void confirm() }} isSubmitting={isMutating}
-        confirmDisabled={!!isDefault && available === selected?.is_available}>
+        onClose={closeDialog} onConfirm={() => { void confirm() }} isSubmitting={isMutating}>
         <div className={styles.fields}>
           {isDefault && <div className={styles.notice}>
             <strong><i className="bi bi-info-circle" aria-hidden="true" /> Default Ingredient</strong>

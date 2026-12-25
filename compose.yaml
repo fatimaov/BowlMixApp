@@ -1,67 +1,59 @@
-# Defines the containers that make up the BowlMix app.
 services:
   frontend:
-    # Build this service's image from the frontend folder and its Dockerfile.
     build:
       context: ./frontend
-    # Forward host port 5173 to the frontend container's port 5173.
     ports:
-      - "5173:5173"
-    # Set the API base URL used by the frontend in the browser.
+      - target: 5173
+        published: "5173"
+        protocol: tcp
     environment:
-      # Send frontend API requests to the backend exposed on the host's port 5000.
-      - VITE_API_BASE_URL=http://localhost:5000/api
+      VITE_API_BASE_URL: http://localhost:5000/api
+    volumes:
+      - type: bind
+        source: ./frontend
+        target: /app
+      - type: volume
+        source: frontend_node_modules
+        target: /app/node_modules
 
   backend:
-    # Build this service's image from the backend folder and its Dockerfile.
     build:
       context: ./backend
-    # Forward host port 5000 to the backend container's port 5000.
     ports:
-      - "5000:5000"
-    # Load backend application settings from this local environment file.
-    env_file:
-      - ./backend/.env
-    # Point the backend at the database service on Compose's internal network.
+      - target: 5000
+        published: "5000"
+        protocol: tcp
+    env_file: ./backend/.env
     environment:
-      # Use the database credentials and name supplied in the root .env file.
-      - DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
-    # Start the backend only after the database passes its health check.
+      DATABASE_URL: "postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}"
+      FLASK_DEBUG: "1"
+      PIPENV_DONT_LOAD_ENV: "1"
+      FLASK_SKIP_DOTENV: "1"
     depends_on:
       db:
-        # Wait for the database to report that it is ready to accept connections.
         condition: service_healthy
+    volumes:
+      - type: bind
+        source: ./backend
+        target: /app
 
   db:
-    # Use the official PostgreSQL 16 image for the database container.
     image: postgres:16
-    # Configure the PostgreSQL user, password, and initial database from .env.
     environment:
-      # Set the PostgreSQL account name from .env.
-      - POSTGRES_USER=${POSTGRES_USER}
-      # Set the PostgreSQL account password from .env.
-      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
-      # Set the name of the database PostgreSQL creates on first startup.
-      - POSTGRES_DB=${POSTGRES_DB}
-    # Keep database files in a named volume so they persist between container runs.
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
     volumes:
-      # Store PostgreSQL's data directory in the named volume declared below.
-      - postgres_data:/var/lib/postgresql/data
-
-    # Check that PostgreSQL is ready before dependent services start.
+      - type: volume
+        source: postgres_data
+        target: /var/lib/postgresql/data
     healthcheck:
-      # Use PostgreSQL's readiness command with the configured user and database.
       test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
-      # Run the readiness check every five seconds.
       interval: 5s
-      # Allow each readiness check up to three seconds to finish.
       timeout: 3s
-      # Mark the database unhealthy after five failed checks.
       retries: 5
-      # Give PostgreSQL ten seconds to start before checking its health.
       start_period: 10s
 
-# Declare named storage used to retain the database files.
 volumes:
-  # Declare the persistent volume mounted by the database service above.
   postgres_data:
+  frontend_node_modules:

@@ -22,11 +22,14 @@ function PublicDemoPage() {
     setHasStarted(true)
     setIsLoading(true)
     setError('')
+    const minimumLoadingTime = new Promise<void>(resolve => window.setTimeout(resolve, 600))
     try {
       const data = await generateDemoBowls()
+      await minimumLoadingTime
       if (!data.bowls.length) throw new Error('No bowls were generated. Please try again.')
       setBowls(data.bowls)
     } catch (error) {
+      await minimumLoadingTime
       setError(error instanceof Error ? error.message : 'Unable to generate demo bowls.')
     } finally {
       setIsLoading(false)

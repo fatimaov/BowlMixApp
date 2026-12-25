@@ -92,6 +92,10 @@ npm run dev
 
 The default local URL is `http://localhost:5173`.
 
+## Run with Docker
+
+Use the [project Docker guide](../README.md#docker) to run the full app. The frontend is at `http://localhost:5173` and uses the API at `http://localhost:5000/api`. Docker runs Vite's development server.
+
 ## Routes
 
 | Route | Purpose |

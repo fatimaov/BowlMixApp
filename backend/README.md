@@ -119,6 +119,10 @@ pipenv run start
 
 The default local API URL is `http://localhost:5000`.
 
+## Run with Docker
+
+Use the [project Docker guide](../README.md#docker) to start the backend with the frontend and PostgreSQL. Compose connects the backend to the `db` service and serves the API at `http://localhost:5000`.
+
 For a production-style WSGI launch on Linux, use Gunicorn with the Flask app exposed by `run.py`:
 
 ```bash

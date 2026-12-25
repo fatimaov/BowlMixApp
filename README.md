@@ -66,9 +66,26 @@ Automated backend tests cover core flows, and frontend type-checking, linting, a
 
 ## Project Setup
 
+- [Docker setup](#docker) starts the frontend, backend, and PostgreSQL for local development.
 - [Frontend README](frontend/README.md) covers setup, routes, and frontend checks.
 - [Backend README](backend/README.md) covers configuration, database setup, API docs, and tests.
 - [Architecture](docs/architecture.md) describes the system design and API behavior.
+
+## Docker
+
+Install Docker, then run these commands from the project root. Copy the example files once. Set your own local database password in `.env` if needed.
+
+```bash
+cp .env.example .env
+cp backend/.env.example backend/.env
+docker compose up --build -d
+docker compose exec backend pipenv run upgrade
+docker compose exec backend pipenv run command seed-phase-2
+```
+
+Open the app at [localhost:5173](http://localhost:5173). The API runs at [localhost:5000](http://localhost:5000), with docs at [localhost:5000/api/docs](http://localhost:5000/api/docs/).
+
+This is a local development setup. To view logs or stop the services, run `docker compose logs -f` or `docker compose down`. Database data stays in a Docker volume. Remove it with `docker compose down --volumes` when you want to erase the local database.
 
 ## License
 

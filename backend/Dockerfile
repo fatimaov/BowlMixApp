@@ -13,7 +13,7 @@ RUN pip install --no-cache-dir pipenv
 COPY Pipfile Pipfile.lock ./
 
 # Install the dependencies recorded in the lockfile for deployment/production use.
-RUN pipenv install deploy
+RUN pipenv install --deploy
 
 # Copy the rest of the backend project files into the container's /app directory.
 COPY . .

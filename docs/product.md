@@ -11,7 +11,7 @@ BowlMix helps people decide what to eat by turning ingredients they have into fl
 | Build Mode | The user selects ingredients and receives one bowl with those selections. They can request optional pairing suggestions by category, edit the result name, save the bowl, return to their selections, or start over. |
 | Generate Mode | The app returns three suggestions from the user's ingredient pool. Users can lock or exclude ingredients, regenerate with the same constraints, edit the constraints, or start over. They can edit a result name and save each result independently. |
 | My Ingredients | Users can change availability and manage custom ingredients. Shared defaults are available to new users and custom ingredients are scoped to their creator. |
-| Saved Bowls | Users can view, rename, and delete saved bowls. Each saved bowl retains the ingredients and visual metadata recorded when saved. Its composition stays fixed. |
+| Saved Bowls | Users can search saved bowls by displayed name, rename, and delete them. Each saved bowl retains the ingredients and visual metadata recorded when saved. Its composition stays fixed. |
 
 ## Bowl composition
 

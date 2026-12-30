@@ -6,6 +6,7 @@ import ErrorMessage from '../../components/ErrorMessage'
 import AppHeader from '../../components/layout/AppHeader'
 import Modal from '../../components/Modal'
 import PageTitle from '../../components/PageTitle'
+import SearchInput from '../../components/SearchInput'
 import { useAuth } from '../../context/auth/useAuth'
 import { useCategories } from '../../context/categories/useCategories'
 import { deleteSavedBowl, getSavedBowls, renameSavedBowl } from '../../services/savedBowlsService'
@@ -16,6 +17,7 @@ function SavedBowlsPage() {
   const { token } = useAuth()
   const { categories } = useCategories()
   const [bowls, setBowls] = useState<SavedBowl[]>([])
+  const [query, setQuery] = useState('')
   const [loading, setLoading] = useState(true)
   const [reload, setReload] = useState(0)
   const [error, setError] = useState('')
@@ -23,6 +25,8 @@ function SavedBowlsPage() {
   const [name, setName] = useState('')
   const [editError, setEditError] = useState('')
   const [pendingId, setPendingId] = useState<number | null>(null)
+  const normalizedQuery = query.trim().toLowerCase()
+  const filteredBowls = bowls.filter(bowl => bowl.name.toLowerCase().includes(normalizedQuery))
 
   useEffect(() => {
     let active = true
@@ -83,6 +87,8 @@ function SavedBowlsPage() {
       <AppHeader variant="private" />
       <main className={styles.content}>
         <PageTitle title="Saved Bowls" />
+        <SearchInput className={styles.search} value={query} onChange={event => setQuery(event.target.value)}
+          placeholder="Search saved bowls" aria-label="Search saved bowls" />
         <div className={styles.legend} aria-label="Ingredient categories">
           {[...categories].sort((a, b) => a.sort_order - b.sort_order).map(category => {
             const color = /^--cat-[a-z0-9-]+$/.test(category.color_key)
@@ -95,8 +101,9 @@ function SavedBowlsPage() {
         <ErrorMessage message={error} />
         {error && !bowls.length && <Button variant="secondary" onClick={() => setReload(value => value + 1)}>Retry</Button>}
         {!loading && !error && !bowls.length && <p className={styles.message}>You haven’t saved any bowls yet.</p>}
+        {!loading && bowls.length > 0 && !filteredBowls.length && <p className={styles.message} role="status">No matching saved bowls.</p>}
         <div className={styles.list}>
-          {bowls.map(bowl => (
+          {filteredBowls.map(bowl => (
             <SavedBowlCard key={bowl.id} bowl={bowl} disabled={pendingId !== null}
               onEdit={() => openEdit(bowl)} onRemove={() => { void removeBowl(bowl.id) }} />
           ))}

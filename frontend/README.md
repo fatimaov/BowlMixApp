@@ -27,7 +27,7 @@ The frontend includes the landing page, public demo, authentication forms, saved
 - `About`: explains the MVP, AI limitations, stored data, and contact options.
 - `PublicDemo`: generates bowls and displays read-only results, loading, and errors.
 - `Login` and `Signup`: authentication and account creation forms.
-- `SavedBowls`: browses, renames, and removes saved bowl snapshots.
+- `SavedBowls`: searches by displayed name, renames, and removes saved bowl snapshots.
 - `MyProfile`: updates profile details and password, and confirms account deactivation.
 - `MyIngredients`: searches, adds, edits, and deletes custom ingredients and manages availability.
 - `GeneratorDashboard`: switches between generation modes.
@@ -48,7 +48,7 @@ The frontend includes the landing page, public demo, authentication forms, saved
 - `PageTitle`: shared page heading and spacing.
 - `IngredientChip`: category-colored chips with read-only, selected, addable, and availability states.
 - `IngredientManagementItem`: displays ingredient details, availability, and permitted actions.
-- `SearchInput`: reusable ingredient search field.
+- `SearchInput`: reusable search field for ingredients and saved bowls.
 - `BowlFingerprint`: visual bowl composition using category shapes and ingredient patterns.
 - `BowlCard`: bowl name, fingerprint, and ingredient groups.
 - `SavedBowlCard`: compact saved bowl card with rename and removal actions.

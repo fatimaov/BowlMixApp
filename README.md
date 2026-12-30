@@ -69,7 +69,10 @@ Automated backend tests cover core flows, and frontend type-checking, linting, a
 - [Docker setup](#docker) starts the frontend, backend, and PostgreSQL for local development.
 - [Frontend README](frontend/README.md) covers setup, routes, and frontend checks.
 - [Backend README](backend/README.md) covers configuration, database setup, API docs, and tests.
-- [Architecture](docs/architecture.md) describes the system design and API behavior.
+- [Product](docs/product.md) describes current user-facing behavior.
+- [Architecture](docs/architecture.md) describes how the app is built.
+- [Engineering rules](docs/engineering-rules.md) and the [feature specification template](docs/features/template.md) guide incremental development.
+- [MVP archive](docs/archive/mvp/) preserves the original PRD, architecture, and UI system.
 
 ## Docker
 

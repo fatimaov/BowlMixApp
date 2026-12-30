@@ -1,7 +1,16 @@
 .env
 docs/*
-!docs/PRD.md
+!docs/product.md
 !docs/architecture.md
+!docs/engineering-rules.md
+!docs/archive/
+docs/archive/*
+!docs/archive/mvp/
+docs/archive/mvp/*
+!docs/archive/mvp/PRD.md
+!docs/archive/mvp/architecture.md
+!docs/archive/mvp/ui-system.md
+!docs/features/
 !backend/docs
 node_modules/
 dist/

@@ -26,11 +26,6 @@
   margin: 0 var(--space-md) var(--space-lg);
 }
 
-.search :global(.form-control):focus-visible {
-  outline: 2px solid var(--color-text);
-  outline-offset: 2px;
-}
-
 .legend {
   display: flex;
   flex-wrap: wrap;

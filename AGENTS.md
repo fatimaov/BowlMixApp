@@ -17,7 +17,10 @@
 
 Check the relevant code before writing or implementing a spec. If the code and current docs disagree, the spec conflicts with a project rule, or implementation requires a new technical decision, ask the maintainer to resolve the affected point. A spec approval authorizes the changes described in that spec.
 
-When asked to commit, use a Conventional Commit that describes the actual diff. Add a body when it helps explain the change.
+## Writing and commits
+
+- Write clear, specific, concise feature specs, documentation, and PR descriptions. Apply the `natural-writing` skill when available.
+- When asked to commit, apply the `conventional-commits` skill when available. Use a Conventional Commit that describes the actual diff. Add a body when it helps explain the change.
 
 ## Library documentation
 

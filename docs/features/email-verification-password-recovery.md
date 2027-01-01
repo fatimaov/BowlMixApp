@@ -1,6 +1,6 @@
 # Email verification and password recovery
 
-Status: Draft
+Status: Approved
 
 ## Goal
 

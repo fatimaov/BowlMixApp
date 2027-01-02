@@ -1,4 +1,5 @@
 from app.models.user import User
+from app.models.account_security import SecurityRollout, PendingRegistration, AccountToken, EmailRequest
 from app.models.ingredient_category import IngredientCategory
 from app.models.ingredient import Ingredient
 from app.models.user_ingredient import UserIngredient
@@ -12,4 +13,8 @@ __all__ = [
     "SavedBowlIngredient",
     "User",
     "UserIngredient",
+    "SecurityRollout",
+    "PendingRegistration",
+    "AccountToken",
+    "EmailRequest",
 ]

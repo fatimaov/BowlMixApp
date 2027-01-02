@@ -34,14 +34,18 @@ def get_user_by_id(user_id):
 
 
 def get_user_by_email(email):
+    from app.services.account_security_service import POLICY_DELETION
     normalized_email = normalize_email(email)
-    statement = select(User).where(User.email == normalized_email)
+    statement = select(User).where(User.email == normalized_email,
+        User.deletion_reason.is_(None) | (User.deletion_reason != POLICY_DELETION))
     return db.session.execute(statement).scalar_one_or_none()
 
 
 def get_user_by_username(username):
+    from app.services.account_security_service import POLICY_DELETION
     normalized_username = normalize_username(username)
-    statement = select(User).where(User.username == normalized_username)
+    statement = select(User).where(User.username == normalized_username,
+        User.deletion_reason.is_(None) | (User.deletion_reason != POLICY_DELETION))
     return db.session.execute(statement).scalar_one_or_none()
 
 
@@ -117,6 +121,9 @@ def login_user(data):
     if not verify_password(user.password_hash, cleaned_data["password"]):
         raise ValueError(INVALID_CREDENTIALS_MESSAGE)
 
+    from app.services.account_security_service import check_access
+    if not check_access(user, start_grace=True):
+        raise ValueError(INVALID_CREDENTIALS_MESSAGE)
     return user
 
 
@@ -144,6 +151,9 @@ def update_user_profile(user_id, data):
         cleaned_updates["username"] = username
 
     if "email" in data:
+        from app.services.account_security_service import rollout_time
+        if rollout_time():
+            raise ValueError("Request an email change and verify the new address.")
         cleaned_updates["email"] = validate_and_normalize_email(data.get("email"))
         if cleaned_updates["email"] == DEMO_ACCOUNT_EMAIL:
             raise ValueError("Unable to use the provided email.")
@@ -170,6 +180,10 @@ def change_user_password(user_id, data):
     if user is None:
         raise ValueError("User not found.")
 
+    # Serialize password changes with activation's update of existing users.
+    user = db.session.execute(select(User).where(User.id == user.id).with_for_update()
+        .execution_options(populate_existing=True)).scalar_one()
+
     protect_demo_account(user)
 
     data = data or {}
@@ -185,6 +199,9 @@ def change_user_password(user_id, data):
         raise ValueError("Current password is incorrect.")
 
     user.password_hash = hash_password(new_password)
+    from app.services.account_security_service import invalidate_sensitive, rollout_time
+    if rollout_time():
+        invalidate_sensitive(user)
     db.session.commit()
 
     return {"success": True}
@@ -211,6 +228,9 @@ def serialize_user(user):
         "email": user.email,
         "created_at": serialize_datetime(user.created_at),
         "is_active": user.is_active,
+        "email_verified": user.email_verified,
+        "verification_deadline": serialize_datetime(user.verification_deadline),
+        "verification_required": user.verification_required,
     }
 
 
@@ -223,7 +243,10 @@ def validate_and_normalize_email(email):
     except EmailNotValidError as error:
         raise ValueError("Email is invalid.") from error
 
-    return validation_result.normalized.lower()
+    normalized = validation_result.normalized.lower()
+    if len(normalized) > 120:
+        raise ValueError("Email must be at most 120 characters long.")
+    return normalized
 
 
 def normalize_email(email):
@@ -248,6 +271,8 @@ def validate_username(username):
         raise ValueError(
             f"Username must be at least {MIN_USERNAME_LENGTH} characters long."
         )
+    if len(username) > 120:
+        raise ValueError("Username must be at most 120 characters long.")
 
 
 def validate_password(password, field_name="Password"):

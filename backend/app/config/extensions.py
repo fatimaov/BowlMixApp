@@ -39,6 +39,36 @@ def load_active_user(_jwt_header, jwt_data):
     return get_user_by_id(jwt_data.get("sub"))
 
 
+@jwt.token_verification_loader
+def verify_account_session(_header, claims):
+    from app.services.account_security_service import (
+        COMPATIBILITY, check_access, rollout_time, now,
+    )
+    from app.services.auth_service import get_user_by_id
+
+    user = get_user_by_id(claims.get("sub"))
+    if not user:
+        return False
+    version = claims.get("session_version")
+    if version is None:
+        launch = rollout_time()
+        if user.session_version != 0:
+            return False
+        if launch and (now() >= launch + COMPATIBILITY or
+                       not isinstance(claims.get("iat"), (int, float)) or
+                       claims["iat"] >= launch.timestamp()):
+            return False
+    elif type(version) is not int or version != user.session_version:
+        return False
+    return check_access(user, start_grace=True)
+
+
+@jwt.token_verification_failed_loader
+def invalid_account_session(_header, _claims):
+    return {"success": False, "error": {"code": "ACCOUNT_INACTIVE",
+            "message": "This session is unavailable. Please log in again."}}, 401
+
+
 @jwt.user_lookup_error_loader
 def inactive_user_error(_jwt_header, _jwt_data):
     return {

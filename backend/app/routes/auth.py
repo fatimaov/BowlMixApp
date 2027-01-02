@@ -14,6 +14,10 @@ from app.services.auth_service import (
     update_user_profile,
 )
 from app.utils import get_json_object_payload, json_error
+from app.services.account_security_service import rollout_time
+from app.config import db
+from app.models import SecurityRollout
+from sqlalchemy import select
 
 auth_bp = Blueprint("auth", __name__)
 
@@ -21,6 +25,10 @@ auth_bp = Blueprint("auth", __name__)
 @auth_bp.post("/auth/register")
 @limiter.limit("5 per minute")
 def register_user_route():
+    # Serialize legacy registrations with activation so every pre-launch user is classified.
+    db.session.execute(select(SecurityRollout).where(SecurityRollout.id == 1).with_for_update()).scalar_one_or_none()
+    if rollout_time():
+        return json_error("VERIFICATION_REQUIRED", "Please verify your email to register.", 403)
     request_payload, error_response = get_json_object_payload()
     if error_response is not None:
         return error_response
@@ -83,7 +91,8 @@ def login_user_route():
             400,
         )
 
-    access_token = create_access_token(identity=str(user.id))
+    access_token = create_access_token(identity=str(user.id),
+                                       additional_claims={"session_version": user.session_version})
 
     return (
         jsonify(
